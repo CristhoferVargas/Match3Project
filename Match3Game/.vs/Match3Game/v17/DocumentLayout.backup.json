@@ -3,16 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameBoard.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|solutionrelative:Match3Game\\gameBoard.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|solutionrelative:Match3Game\\gameController.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|solutionrelative:Match3Game\\gameController.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameBoard.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|solutionrelative:Match3Game\\gameBoard.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\Match3Game.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|solutionrelative:Match3Game\\Match3Game.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|solutionrelative:Match3Game\\gameController.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\shapes.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{1B631762-239A-4BD1-9F11-3A4E0ACDD6E1}|Match3Game\\Match3Game.vcxproj|solutionrelative:Match3Game\\shapes.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,47 +34,90 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 4,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "gameController.cpp",
-              "DocumentMoniker": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.cpp",
-              "RelativeDocumentMoniker": "Match3Game\\gameController.cpp",
-              "ToolTip": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.cpp*",
-              "RelativeToolTip": "Match3Game\\gameController.cpp*",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAABgAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-08-29T16:24:39.283Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "gameBoard.cpp",
+              "DocumentMoniker": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameBoard.cpp",
+              "RelativeDocumentMoniker": "Match3Game\\gameBoard.cpp",
+              "ToolTip": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameBoard.cpp",
+              "RelativeToolTip": "Match3Game\\gameBoard.cpp",
+              "ViewState": "AgIAADgAAAAAAAAAAAAswHIAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-08-29T17:21:28.701Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "shapes.h",
+              "DocumentMoniker": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\shapes.h",
+              "RelativeDocumentMoniker": "Match3Game\\shapes.h",
+              "ToolTip": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\shapes.h",
+              "RelativeToolTip": "Match3Game\\shapes.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-08-29T17:14:23.649Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "gameBoard.h",
+              "DocumentMoniker": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameBoard.h",
+              "RelativeDocumentMoniker": "Match3Game\\gameBoard.h",
+              "ToolTip": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameBoard.h*",
+              "RelativeToolTip": "Match3Game\\gameBoard.h*",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAIwBMAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-08-29T17:13:48.095Z",
+              "EditorCaption": ""
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "gameController.cpp",
+              "DocumentMoniker": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.cpp",
+              "RelativeDocumentMoniker": "Match3Game\\gameController.cpp",
+              "ToolTip": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.cpp",
+              "RelativeToolTip": "Match3Game\\gameController.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-08-29T16:24:39.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "gameController.h",
               "DocumentMoniker": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.h",
               "RelativeDocumentMoniker": "Match3Game\\gameController.h",
               "ToolTip": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\gameController.h",
               "RelativeToolTip": "Match3Game\\gameController.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAUAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2025-08-29T16:18:45.04Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 4,
               "Title": "Match3Game.cpp",
               "DocumentMoniker": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\Match3Game.cpp",
               "RelativeDocumentMoniker": "Match3Game\\Match3Game.cpp",
-              "ToolTip": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\Match3Game.cpp",
-              "RelativeToolTip": "Match3Game\\Match3Game.cpp",
-              "ViewState": "AgIAACQAAAAAAAAAAAAAAC4AAAAhAAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\rapto\\Desktop\\C\u002B\u002B Projects\\Match3Project\\Match3Game\\Match3Game\\Match3Game.cpp*",
+              "RelativeToolTip": "Match3Game\\Match3Game.cpp*",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAADwAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2025-08-29T16:17:16.552Z",
               "EditorCaption": ""
