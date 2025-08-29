@@ -1,11 +1,9 @@
 {
   "ExpandedNodes": [
     "",
-    "\\Project",
-    "\\Project\\CopilotIndices",
-    "\\Project\\FileContentIndex",
-    "\\Project\\v17"
+    "\\Match3Game",
+    "\\Match3Game\\Match3Game"
   ],
-  "SelectedNode": "\\Project\\CopilotIndices",
+  "SelectedNode": "\\Match3Game\\Match3Game\\Match3Game.cpp",
   "PreviewInSolutionExplorer": false
 }
