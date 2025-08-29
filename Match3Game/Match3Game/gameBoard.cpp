@@ -7,7 +7,7 @@ gameBoard::gameBoard(int r)
 	{
 		for (int j = 0; j < 8; ++j)
 		{
-			cells[i][j] = std::rand() % 5; // Assuming 5 different types of items
+			cells[i][j] = std::rand() % 5;
 			matches[i][j] = false;
 		}
 	}
@@ -31,7 +31,6 @@ void gameBoard::printBoard()
 bool gameBoard::checkMatches()
 {
 	bool foundMatch = false;
-	// Check horizontal matches
 	for (int i = 0; i < 8; ++i)
 	{
 		for (int j = 0; j < 6; ++j)
@@ -49,7 +48,6 @@ bool gameBoard::checkMatches()
 			}
 		}
 	}
-	// Check vertical matches
 	for (int j = 0; j < 8; ++j)
 	{
 		for (int i = 0; i < 6; ++i)
@@ -78,8 +76,8 @@ void gameBoard::clearMatches()
 		{
 			if (matches[i][j])
 			{
-				cells[i][j] = -1; // Mark matched cells as -1 (empty)
-				matches[i][j] = false; // Reset match status
+				cells[i][j] = -1;
+				matches[i][j] = false;
 			}
 		}
 	}
@@ -89,23 +87,22 @@ void gameBoard::dropCells()
 {
 	for (int j = 0; j < 8; ++j)
 	{
-		int emptyRow = 7; // Start from the bottom of the column
+		int emptyRow = 7;
 		for (int i = 7; i >= 0; --i)
 		{
-			if (cells[i][j] != -1) // If the cell is not empty
+			if (cells[i][j] != -1)
 			{
-				cells[emptyRow][j] = cells[i][j]; // Move the cell down
+				cells[emptyRow][j] = cells[i][j];
 				if (emptyRow != i)
 				{
-					cells[i][j] = -1; // Mark the original cell as empty
+					cells[i][j] = -1;
 				}
-				emptyRow--; // Move to the next empty row above
+				emptyRow--;
 			}
 		}
-		// Fill remaining empty cells at the top with new random values
 		for (int i = emptyRow; i >= 0; --i)
 		{
-			cells[i][j] = std::rand() % 5; // Assuming 5 different types of items
+			cells[i][j] = std::rand() % 5;
 		}
 	}
 }
@@ -122,4 +119,11 @@ void gameBoard::setBackground()
 void gameBoard::displayBackground(sf::RenderWindow& window)
 {
 	window.draw(backgroundSprite);
+}
+
+void gameBoard::swapCells(int row1, int col1, int row2, int col2)
+{
+	int temp = cells[row1][col1];
+	cells[row1][col1] = cells[row2][col2];
+	cells[row2][col2] = temp;
 }
