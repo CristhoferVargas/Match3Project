@@ -6,40 +6,45 @@ shapes::~shapes()
 
 void shapes::loadShapes(string shape1, string shape2, string shape3, string shape4, string shape5)
 {
-	if (!textures[0].loadFromFile(shape1))
-	{
-		// handle error
-	}
-	if (!textures[1].loadFromFile(shape2))
-	{
-		// handle error
-	}
-	if (!textures[2].loadFromFile(shape3))
-	{
-		// handle error
-	}
-	if (!textures[3].loadFromFile(shape4))
-	{
-		// handle error
-	}
-	if (!textures[4].loadFromFile(shape5))
-	{
-		// handle error
-	}
-	for (int i = 0; i < 5; i++)
-	{
-		shapeSprites[i].setTexture(textures[i]);
-		shapeSprites[i].setScale(50.f / textures[i].getSize().x, 50.f / textures[i].getSize().y);
-	}
+    if (!textures[0].loadFromFile(shape1)) {
+        std::cerr << "Error: No se pudo cargar " << shape1 << std::endl;
+    }
+    if (!textures[1].loadFromFile(shape2)) {
+        std::cerr << "Error: No se pudo cargar " << shape2 << std::endl;
+    }
+    if (!textures[2].loadFromFile(shape3)) {
+        std::cerr << "Error: No se pudo cargar " << shape3 << std::endl;
+    }
+    if (!textures[3].loadFromFile(shape4)) {
+        std::cerr << "Error: No se pudo cargar " << shape4 << std::endl;
+    }
+    if (!textures[4].loadFromFile(shape5)) {
+        std::cerr << "Error: No se pudo cargar " << shape5 << std::endl;
+    }
+    float targetSize = 75.f; // Tamaño de celda
+    for (int i = 0; i < 5; i++)
+    {
+        shapeSprites[i].setTexture(textures[i]);
+        if (textures[i].getSize().x > 0 && textures[i].getSize().y > 0) {
+            shapeSprites[i].setScale(
+                targetSize / textures[i].getSize().x,
+                targetSize / textures[i].getSize().y
+            );
+        }
+    }
 }
 
-void shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y)
+void shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf::Uint8 alpha)
 {
-	if (shapeType < 0 || shapeType >= 5)
-	{
-		std::cerr << "Invalid shape type: " << shapeType << std::endl;
-		return;
-	}
-	shapeSprites[shapeType].setPosition(static_cast<float>(x), static_cast<float>(y));
-	window.draw(shapeSprites[shapeType]);
+    if (shapeType >= 0 && shapeType < 5)
+    {
+        shapeSprites[shapeType].setPosition(x, y);
+        sf::Color color = shapeSprites[shapeType].getColor();
+        color.a = alpha;
+        shapeSprites[shapeType].setColor(color);
+        window.draw(shapeSprites[shapeType]);
+        // Restaura el alpha a 255 para no afectar futuros draws
+        color.a = 255;
+        shapeSprites[shapeType].setColor(color);
+    }
 }

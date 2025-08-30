@@ -109,7 +109,7 @@ void gameBoard::dropCells()
 
 void gameBoard::setBackground()
 {
-	if (!backgroundTexture.loadFromFile("inGameBackground.png"))
+	if (!backgroundTexture.loadFromFile("resources/images/inGameBackground.png"))
 	{
 		// handle error
 	}
@@ -126,4 +126,30 @@ void gameBoard::swapCells(int row1, int col1, int row2, int col2)
 	int temp = cells[row1][col1];
 	cells[row1][col1] = cells[row2][col2];
 	cells[row2][col2] = temp;
+}
+
+bool gameBoard::hasPossibleMoves() {
+	for (int i = 0; i < 8; ++i) {
+		for (int j = 0; j < 8; ++j) {
+			// Intenta swap con derecha
+			if (j < 7) {
+				swapCells(i, j, i, j + 1);
+				if (checkMatches()) {
+					swapCells(i, j, i, j + 1);
+					return true;
+				}
+				swapCells(i, j, i, j + 1);
+			}
+			// Intenta swap con abajo
+			if (i < 7) {
+				swapCells(i, j, i + 1, j);
+				if (checkMatches()) {
+					swapCells(i, j, i + 1, j);
+					return true;
+				}
+				swapCells(i, j, i + 1, j);
+			}
+		}
+	}
+	return false;
 }

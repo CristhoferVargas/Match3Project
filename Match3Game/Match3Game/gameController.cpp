@@ -2,7 +2,7 @@
 
 gameController::gameController(float width, float height)
 {
-	if (!font.loadFromFile("panicko.ttf"))
+    if (!font.loadFromFile("resources/fonts/panicko.ttf"))
 	{
 		// handle error
 	}
@@ -59,7 +59,7 @@ void gameController::MoveDown()
 
 void gameController::setBackground()
 {
-	backgroundTexture.loadFromFile("menuBackground.png");
+	backgroundTexture.loadFromFile("resources/images/menuBackground.png");
 	backgroundSprite.setTexture(backgroundTexture);
 	backgroundSprite.setPosition(0, 0);
 }

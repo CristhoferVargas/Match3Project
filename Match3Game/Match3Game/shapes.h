@@ -12,6 +12,7 @@ private:
 public:
 	~shapes();
 	void loadShapes(string shape1, string shape2, string shape3, string shape4, string shape5);
-	void drawShape(sf::RenderWindow& window, int shapeType, int x, int y);
+	// alpha: valor entre 0 (transparente) y 255 (opaco)
+	void drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf::Uint8 alpha = 255);
 };
 

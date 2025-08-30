@@ -52,6 +52,12 @@ void menuController(sf::Event ev)
 	}
 }
 
+bool areAdjacent(sf::Vector2i a, sf::Vector2i b) {
+	int dx = abs(a.x - b.x);
+	int dy = abs(a.y - b.y);
+	return (dx + dy == 1);
+}
+
 void gameLoop()
 {
 	while (areInScreen == 1)
@@ -59,38 +65,46 @@ void gameLoop()
 		sf::Event event;
 		while (window.pollEvent(event))
 		{
-			shapeManager.loadShapes("shape1.png", "shape2.png", "shape3.png", "shape4.png", "shape5.png");
 			if (event.type == sf::Event::Closed)
 				window.close();
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
 			{
 				areInScreen = 0;
 			}
-			if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
-			{
-				if (firstClick)
-				{
+			if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+				if (firstClick) {
 					click1 = sf::Mouse::getPosition(window);
 					firstClick = false;
-				}
-				else
-				{
+				} else {
 					click2 = sf::Mouse::getPosition(window);
 					firstClick = true;
-					board.swapCells(click1.y / 75, click1.x / 75, click2.y / 75, click2.x / 75);
-					click1 = sf::Vector2i(0, 0);
-					click2 = sf::Vector2i(0, 0);
-					if (board.checkMatches())
-					{
-						board.clearMatches();
-						board.dropCells();
+					sf::Vector2i cell1(click1.x / 75, click1.y / 75);
+					sf::Vector2i cell2(click2.x / 75, click2.y / 75);
+					if (areAdjacent(cell1, cell2)) {
+						board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+						if (board.checkMatches()) {
+							board.clearMatches();
+							board.dropCells();
+						} else {
+							board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+						}
 					}
+					click1 = sf::Vector2i(-1, -1);
+					click2 = sf::Vector2i(-1, -1);
 					board.printBoard();
 				}
 			}
 			window.clear();
 			board.setBackground();
 			board.displayBackground(window);
+			for (int i = 0; i < 8; i++)
+			{
+				for (int j = 0; j < 8; j++)
+				{
+					int shapeType = board.getCell(i, j);
+					shapeManager.drawShape(window, shapeType, j * 75, i * 75);
+				}
+			}
 			window.display();
 		}
 	}
@@ -99,6 +113,7 @@ void gameLoop()
 int main()
 {
 	srand(time(NULL));
+	shapeManager.loadShapes("resources/images/shape1.png", "resources/images/shape2.png", "resources/images/shape3.png", "resources/images/shape4.png", "resources/images/shape5.png");
 	menu.setBackground();
 	while (window.isOpen())
 	{
@@ -107,24 +122,64 @@ int main()
 		{
 			if (event.type == sf::Event::Closed)
 				window.close();
-			if( areInScreen == 0 )
+			if (areInScreen == 0)
 			{
 				menuController(event);
 			}
 			else if (areInScreen == 1)
 			{
-				gameLoop();
+				if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
+					areInScreen = 0;
+				if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
+				{
+					if (firstClick)
+					{
+						click1 = sf::Mouse::getPosition(window);
+						firstClick = false;
+					}
+					else
+					{
+						click2 = sf::Mouse::getPosition(window);
+						firstClick = true;
+						sf::Vector2i cell1(click1.x / 75, click1.y / 75);
+						sf::Vector2i cell2(click2.x / 75, click2.y / 75);
+						if (areAdjacent(cell1, cell2)) {
+							board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+							if (board.checkMatches()) {
+								board.clearMatches();
+								board.dropCells();
+							} else {
+								board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+							}
+						}
+						click1 = sf::Vector2i(-1, -1);
+						click2 = sf::Vector2i(-1, -1);
+						board.printBoard();
+					}
+				}
 			}
 		}
 		window.clear();
 		if (areInScreen == 0) {
 			menu.displayBackground(window);
 			menu.draw(window);
-			for(int i = 0; i < 8; i++)
+		}
+		if (areInScreen == 1)
+		{
+			if (board.checkMatches())
 			{
-				for(int j = 0; j < 8; j++)
+				board.clearMatches();
+				board.dropCells();
+			}
+
+			board.setBackground();
+			board.displayBackground(window);
+			for (int i = 0; i < 8; i++)
+			{
+				for (int j = 0; j < 8; j++)
 				{
-					shapeManager.drawShape(window, board.getCell(i, j), j * 75, i * 75);
+					int shapeType = board.getCell(i, j);
+					shapeManager.drawShape(window, shapeType, j * 75, i * 75);
 				}
 			}
 		}
