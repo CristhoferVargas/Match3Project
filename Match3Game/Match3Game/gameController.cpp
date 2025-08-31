@@ -1,6 +1,6 @@
-#include "gameController.h"
+#include "GameController.h"
 
-gameController::gameController(float width, float height)
+GameController::GameController(float width, float height)
 {
     if (!font.loadFromFile("resources/fonts/panicko.ttf"))
 	{
@@ -27,10 +27,10 @@ gameController::gameController(float width, float height)
 	selectedItemIndex = 0;
 
 }
-gameController::~gameController()
+GameController::~GameController()
 {
 }
-void gameController::draw(sf::RenderWindow &window)
+void GameController::draw(sf::RenderWindow &window)
 {
 	for (int i = 0; i < MAX_NUMBER_OF_ITEMS; i++)
 	{
@@ -38,7 +38,7 @@ void gameController::draw(sf::RenderWindow &window)
 	}
 
 }
-void gameController::MoveUp()
+void GameController::MoveUp()
 {
 	if (selectedItemIndex - 1 >= 0)
 	{
@@ -47,7 +47,7 @@ void gameController::MoveUp()
 		menu[selectedItemIndex].setFillColor(sf::Color::Red);
 	}
 }
-void gameController::MoveDown()
+void GameController::MoveDown()
 {
 	if (selectedItemIndex + 1 < MAX_NUMBER_OF_ITEMS)
 	{
@@ -57,14 +57,14 @@ void gameController::MoveDown()
 	}
 }
 
-void gameController::setBackground()
+void GameController::setBackground()
 {
 	backgroundTexture.loadFromFile("resources/images/menuBackground.png");
 	backgroundSprite.setTexture(backgroundTexture);
 	backgroundSprite.setPosition(0, 0);
 }
 
-void gameController::displayBackground(sf::RenderWindow& window)
+void GameController::displayBackground(sf::RenderWindow& window)
 {
 	window.draw(backgroundSprite);
 }

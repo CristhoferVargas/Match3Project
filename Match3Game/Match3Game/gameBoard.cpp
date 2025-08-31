@@ -1,6 +1,6 @@
-#include "gameBoard.h"
+#include "GameBoard.h"
 
-gameBoard::gameBoard(int r)
+GameBoard::GameBoard(int r)
 {
 	std::srand(static_cast<unsigned int>(std::time(0)));
 	for (int i = 0; i < 8; ++i)
@@ -13,11 +13,11 @@ gameBoard::gameBoard(int r)
 	}
 }
 
-gameBoard::~gameBoard()
+GameBoard::~GameBoard()
 {
 }
 
-void gameBoard::printBoard()
+void GameBoard::printBoard()
 {
 	for (int i = 0; i < 8; ++i)
 	{
@@ -28,7 +28,7 @@ void gameBoard::printBoard()
 		std::cout << std::endl;
 	}
 }
-bool gameBoard::checkMatches()
+bool GameBoard::checkMatches()
 {
 	bool foundMatch = false;
 	for (int i = 0; i < 8; ++i)
@@ -68,7 +68,7 @@ bool gameBoard::checkMatches()
 	return foundMatch;
 }
 
-void gameBoard::clearMatches()
+void GameBoard::clearMatches()
 {
 	for (int i = 0; i < 8; ++i)
 	{
@@ -83,7 +83,7 @@ void gameBoard::clearMatches()
 	}
 }
 
-void gameBoard::dropCells()
+void GameBoard::dropCells()
 {
 	for (int j = 0; j < 8; ++j)
 	{
@@ -107,7 +107,7 @@ void gameBoard::dropCells()
 	}
 }
 
-void gameBoard::setBackground()
+void GameBoard::setBackground()
 {
 	if (!backgroundTexture.loadFromFile("resources/images/inGameBackground.png"))
 	{
@@ -116,19 +116,19 @@ void gameBoard::setBackground()
 	backgroundSprite.setTexture(backgroundTexture);
 	backgroundSprite.setScale(800.f / backgroundTexture.getSize().x, 600.f / backgroundTexture.getSize().y);
 }
-void gameBoard::displayBackground(sf::RenderWindow& window)
+void GameBoard::displayBackground(sf::RenderWindow& window)
 {
 	window.draw(backgroundSprite);
 }
 
-void gameBoard::swapCells(int row1, int col1, int row2, int col2)
+void GameBoard::swapCells(int row1, int col1, int row2, int col2)
 {
 	int temp = cells[row1][col1];
 	cells[row1][col1] = cells[row2][col2];
 	cells[row2][col2] = temp;
 }
 
-bool gameBoard::hasPossibleMoves() {
+bool GameBoard::hasPossibleMoves() {
 	for (int i = 0; i < 8; ++i) {
 		for (int j = 0; j < 8; ++j) {
 			// Intenta swap con derecha

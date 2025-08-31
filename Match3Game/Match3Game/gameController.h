@@ -2,7 +2,7 @@
 #include <SFML/Graphics.hpp>
 
 #define MAX_NUMBER_OF_ITEMS 3
-class gameController
+class GameController
 {
 private:
 	int selectedItemIndex;
@@ -11,8 +11,8 @@ private:
 	sf::Texture backgroundTexture;
 	sf::Sprite backgroundSprite;
 public:
-	gameController(float width, float height);
-	~gameController();
+	GameController(float width, float height);
+	~GameController();
 	void draw(sf::RenderWindow& window);
 	void setBackground();
 	void displayBackground(sf::RenderWindow& window);

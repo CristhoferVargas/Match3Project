@@ -1,10 +1,10 @@
-#include "shapes.h"
+#include "Shapes.h"
 
-shapes::~shapes()
+Shapes::~Shapes()
 {
 }
 
-void shapes::loadShapes(string shape1, string shape2, string shape3, string shape4, string shape5)
+void Shapes::loadShapes(string shape1, string shape2, string shape3, string shape4, string shape5)
 {
     if (!textures[0].loadFromFile(shape1)) {
         std::cerr << "Error: No se pudo cargar " << shape1 << std::endl;
@@ -34,7 +34,7 @@ void shapes::loadShapes(string shape1, string shape2, string shape3, string shap
     }
 }
 
-void shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf::Uint8 alpha)
+void Shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf::Uint8 alpha)
 {
     if (shapeType >= 0 && shapeType < 5)
     {

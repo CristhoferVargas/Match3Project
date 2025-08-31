@@ -5,11 +5,11 @@
 #include <SFML/Graphics.hpp>
 
 
-class gameBoard
+class GameBoard
 {
 public:
-	gameBoard(int r);
-	~gameBoard();
+	GameBoard(int r);
+	~GameBoard();
 	void printBoard();
 	bool checkMatches();
 	void clearMatches();

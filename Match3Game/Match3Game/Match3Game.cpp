@@ -2,9 +2,10 @@
 #include <SFML/Graphics.hpp>
 #include <cstdlib>
 #include <ctime>
-#include "gameController.h"
-#include "gameBoard.h"
-#include "shapes.h"
+#include "GameController.h"
+#include "GameBoard.h"
+#include "Shapes.h"
+#include "Music.h"
 
 using namespace std;
 
@@ -15,9 +16,14 @@ sf::Vector2i click2;
 bool firstClick = true;
 
 sf::RenderWindow window(sf::VideoMode(800, 600), "Match 3 Game Menu");
-gameController menu(window.getSize().x, window.getSize().y);
-gameBoard board(random);
-shapes shapeManager;
+GameController menu(window.getSize().x, window.getSize().y);
+GameBoard board(random);
+Shapes shapeManager;
+Music musicController;
+
+int currentMenuMusic = -1;
+int currentInGameMusic = -1;
+bool inGameMusicStarted = false;
 
 void menuController(sf::Event ev)
 {
@@ -26,16 +32,19 @@ void menuController(sf::Event ev)
 		if ((ev.key.code == sf::Keyboard::Up) || sf::Keyboard::isKeyPressed(sf::Keyboard::W))
 		{
 			menu.MoveUp();
+			musicController.playSFX(1);
 		}
 		else if (ev.key.code == sf::Keyboard::Down || sf::Keyboard::isKeyPressed(sf::Keyboard::S))
 		{
 			menu.MoveDown();
+			musicController.playSFX(1);
 		}
 		else if (ev.key.code == sf::Keyboard::Return || sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
 		{
 			if (menu.getSelectedItemIndex() == 0)
 			{
 				areInScreen = 1;
+				musicController.playSFX(0);
 			}
 			else if (menu.getSelectedItemIndex() == 1)
 			{
@@ -115,6 +124,7 @@ int main()
 	srand(time(NULL));
 	shapeManager.loadShapes("resources/images/shape1.png", "resources/images/shape2.png", "resources/images/shape3.png", "resources/images/shape4.png", "resources/images/shape5.png");
 	menu.setBackground();
+	
 	while (window.isOpen())
 	{
 		sf::Event event;
@@ -125,17 +135,37 @@ int main()
 			if (areInScreen == 0)
 			{
 				menuController(event);
+				// Solo reproduce música si no hay ninguna sonando
+				if (currentMenuMusic == -1 || musicController.getMenuMusic(currentMenuMusic).getStatus() != sf::SoundSource::Status::Playing) {
+					currentMenuMusic = rand() % 3;
+					musicController.playMenuSound(currentMenuMusic);
+				}
 			}
 			else if (areInScreen == 1)
 			{
-				if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
+				musicController.stopMenuSound(currentMenuMusic);
+				currentMenuMusic = -1;
+
+				// Seleccionar y reproducir música de juego aleatoria
+				if (!inGameMusicStarted) {
+					currentInGameMusic = rand() % 3;
+					musicController.playInGameSound(currentInGameMusic);
+					inGameMusicStarted = true;
+				}
+
+				if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)){
 					areInScreen = 0;
+					musicController.stopInGameSound(currentInGameMusic);
+					currentInGameMusic = -1;
+					inGameMusicStarted = false;
+				}
 				if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
 				{
 					if (firstClick)
 					{
 						click1 = sf::Mouse::getPosition(window);
 						firstClick = false;
+						musicController.playSFX(2);
 					}
 					else
 					{
@@ -146,11 +176,16 @@ int main()
 						if (areAdjacent(cell1, cell2)) {
 							board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
 							if (board.checkMatches()) {
+								musicController.playSFX(3); // SFX 3 para el match
 								board.clearMatches();
 								board.dropCells();
 							} else {
 								board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+								musicController.playSFX(4);
 							}
+						}
+						else {
+							musicController.playSFX(4);
 						}
 						click1 = sf::Vector2i(-1, -1);
 						click2 = sf::Vector2i(-1, -1);
@@ -168,6 +203,7 @@ int main()
 		{
 			if (board.checkMatches())
 			{
+				musicController.playSFX(3); // SFX 3 para el match
 				board.clearMatches();
 				board.dropCells();
 			}
