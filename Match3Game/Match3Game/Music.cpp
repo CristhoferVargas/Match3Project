@@ -129,7 +129,7 @@ void Music::playRandomInGameMusic(int currentInGameMusic) {
 
 void Music::playSFX(int index)
 {
-	if (index >= 0 && index < 5) {
-		sfx[index].play();
-	}
-}
+    if (index >= 0 && index < 5) {
+        sfx[index].play();
+       }
+   }

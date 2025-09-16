@@ -7,14 +7,70 @@ GameBoard::GameBoard(int r)
 	{
 		for (int j = 0; j < 8; ++j)
 		{
-			cells[i][j] = std::rand() % 5;
+			int value;
+			do {
+				value = std::rand() % 5;
+			} while (
+				(j >= 2 && value == cells[i][j-1] && value == cells[i][j-2]) ||
+				(i >= 2 && value == cells[i-1][j] && value == cells[i-2][j])
+			);
+			cells[i][j] = value;
 			matches[i][j] = false;
 		}
 	}
-}
+	if (!font.loadFromFile("resources/fonts/panicko.ttf"))
+	{
+		std::cerr << "Error loading font\n";
+	}
+	for(int i = 0; i < MAX_NUMBER_OF_ITEMS; i++) {
+		text[i].setFont(font);
+		text[i].setCharacterSize(45);
+		text[i].setFillColor(sf::Color::Blue);
+	}}
 
 GameBoard::~GameBoard()
 {
+	if (!font.loadFromFile("resources/fonts/panicko.ttf"))
+	{
+		// handle error
+	}
+}
+void GameBoard::drawText(sf::RenderWindow& window, int moves)
+{
+    int width = window.getSize().x;
+    int height = window.getSize().y;
+
+    text[0].setString("Puntuation: \n" + std::to_string(puntuation));
+    text[0].setPosition(sf::Vector2f((width / 8) * 7 - text[0].getGlobalBounds().width / 2, (height / (MAX_NUMBER_OF_ITEMS + 1) * 1) - width / 8));
+
+	text[1].setString("Moves left: \n" + std::to_string(moves));
+	text[1].setPosition(sf::Vector2f((width / 8) * 7 - text[1].getGlobalBounds().width / 2, (height / (MAX_NUMBER_OF_ITEMS + 1) * 2) - width / 8));
+
+	text[2].setString("Pres R to \nre-roll");
+	text[2].setPosition(sf::Vector2f((width / 8) * 7 - text[2].getGlobalBounds().width / 2, (height / (MAX_NUMBER_OF_ITEMS + 1) * 3) - width / 8));;
+
+	for(int i = 0; i < 3; i++) {
+		window.draw(text[i]);
+	}
+}
+
+void GameBoard::reRoll()
+{
+    for (int i = 0; i < 8; ++i)
+    {
+        for (int j = 0; j < 8; ++j)
+        {
+            int value;
+            do {
+                value = std::rand() % 5;
+            } while (
+                (j >= 2 && value == cells[i][j-1] && value == cells[i][j-2]) ||
+                (i >= 2 && value == cells[i-1][j] && value == cells[i-2][j])
+            );
+            cells[i][j] = value;
+            matches[i][j] = false;
+        }
+    }
 }
 
 void GameBoard::printBoard()
@@ -78,6 +134,8 @@ void GameBoard::clearMatches()
 			{
 				cells[i][j] = -1;
 				matches[i][j] = false;
+				puntuation += 10;
+				std::cout << "Puntuacion: " << puntuation << std::endl;
 			}
 		}
 	}
@@ -102,7 +160,14 @@ void GameBoard::dropCells()
 		}
 		for (int i = emptyRow; i >= 0; --i)
 		{
-			cells[i][j] = std::rand() % 5;
+			int value;
+			do {
+				value = std::rand() % 5;
+			} while (
+				(i <= 5 && value == cells[i+1][j] && value == cells[i+2][j]) ||
+				(j >= 2 && value == cells[i][j-1] && value == cells[i][j-2])
+			);
+			cells[i][j] = value;
 		}
 	}
 }

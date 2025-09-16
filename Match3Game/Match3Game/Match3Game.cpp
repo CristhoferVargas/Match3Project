@@ -14,6 +14,7 @@ int areInScreen = 0;
 sf::Vector2i click1;
 sf::Vector2i click2;
 bool firstClick = true;
+int moves = 20;
 
 sf::RenderWindow window(sf::VideoMode(800, 600), "Match 3 Game Menu");
 GameController menu(window.getSize().x, window.getSize().y);
@@ -44,6 +45,8 @@ void menuController(sf::Event ev)
 			if (menu.getSelectedItemIndex() == 0)
 			{
 				areInScreen = 1;
+				board.reRoll();
+				board.setPuntuation(0);
 				musicController.playSFX(0);
 			}
 			else if (menu.getSelectedItemIndex() == 1)
@@ -135,7 +138,6 @@ int main()
 			if (areInScreen == 0)
 			{
 				menuController(event);
-				// Solo reproduce música si no hay ninguna sonando
 				if (currentMenuMusic == -1 || musicController.getMenuMusic(currentMenuMusic).getStatus() != sf::SoundSource::Status::Playing) {
 					currentMenuMusic = rand() % 3;
 					musicController.playMenuSound(currentMenuMusic);
@@ -146,7 +148,12 @@ int main()
 				musicController.stopMenuSound(currentMenuMusic);
 				currentMenuMusic = -1;
 
-				// Seleccionar y reproducir música de juego aleatoria
+				if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
+					if (moves > 0) {
+						board.reRoll();
+					}
+				}
+
 				if (!inGameMusicStarted) {
 					currentInGameMusic = rand() % 3;
 					musicController.playInGameSound(currentInGameMusic);
@@ -203,7 +210,7 @@ int main()
 		{
 			if (board.checkMatches())
 			{
-				musicController.playSFX(3); // SFX 3 para el match
+				musicController.playSFX(3);
 				board.clearMatches();
 				board.dropCells();
 			}
@@ -218,6 +225,7 @@ int main()
 					shapeManager.drawShape(window, shapeType, j * 75, i * 75);
 				}
 			}
+			board.drawText(window, moves);	
 		}
 		window.display();
 	}
