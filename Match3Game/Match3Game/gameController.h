@@ -10,10 +10,12 @@ private:
 	sf::Text menu[MAX_NUMBER_OF_ITEMS];
 	sf::Texture backgroundTexture;
 	sf::Sprite backgroundSprite;
+	sf::Text lose[MAX_NUMBER_OF_ITEMS];
 public:
 	GameController(float width, float height);
 	~GameController();
-	void draw(sf::RenderWindow& window);
+	void drawTittleScreen(sf::RenderWindow& window);
+	void drawLoseScreen(sf::RenderWindow& window, int puntuation);
 	void setBackground();
 	void displayBackground(sf::RenderWindow& window);
 	int getSelectedItemIndex() { return selectedItemIndex; }

@@ -25,6 +25,7 @@ public:
 	void clearMatches();
 	void dropCells();
 	void reRoll();
+	int getPuntuation() { return puntuation; }
 	void setPuntuation(int points) { puntuation = points; }
 	int getCell(int row, int col) { return cells[row][col]; }
 	void setCell(int row, int col, int value) { cells[row][col] = value; }

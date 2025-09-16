@@ -47,6 +47,7 @@ void menuController(sf::Event ev)
 				areInScreen = 1;
 				board.reRoll();
 				board.setPuntuation(0);
+				moves = 20;
 				musicController.playSFX(0);
 			}
 			else if (menu.getSelectedItemIndex() == 1)
@@ -103,7 +104,6 @@ void gameLoop()
 					}
 					click1 = sf::Vector2i(-1, -1);
 					click2 = sf::Vector2i(-1, -1);
-					board.printBoard();
 				}
 			}
 			window.clear();
@@ -145,6 +145,9 @@ int main()
 			}
 			else if (areInScreen == 1)
 			{
+				if (moves == 0) {
+					areInScreen = 2;
+				}
 				musicController.stopMenuSound(currentMenuMusic);
 				currentMenuMusic = -1;
 
@@ -183,6 +186,8 @@ int main()
 						if (areAdjacent(cell1, cell2)) {
 							board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
 							if (board.checkMatches()) {
+
+								moves--;
 								musicController.playSFX(3); // SFX 3 para el match
 								board.clearMatches();
 								board.dropCells();
@@ -196,17 +201,24 @@ int main()
 						}
 						click1 = sf::Vector2i(-1, -1);
 						click2 = sf::Vector2i(-1, -1);
-						board.printBoard();
 					}
+				}
+			}
+			else if (areInScreen == 2) {
+				if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
+					areInScreen = 0;
+					musicController.stopInGameSound(currentInGameMusic);
+					currentInGameMusic = -1;
+					inGameMusicStarted = false;
 				}
 			}
 		}
 		window.clear();
 		if (areInScreen == 0) {
 			menu.displayBackground(window);
-			menu.draw(window);
+			menu.drawTittleScreen(window);
 		}
-		if (areInScreen == 1)
+		else if (areInScreen == 1)
 		{
 			if (board.checkMatches())
 			{
@@ -226,6 +238,10 @@ int main()
 				}
 			}
 			board.drawText(window, moves);	
+		}
+		else if(areInScreen == 2) {
+			menu.displayBackground(window);
+			menu.drawLoseScreen(window, board.getPuntuation());
 		}
 		window.display();
 	}
