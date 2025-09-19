@@ -21,7 +21,8 @@ void Shapes::loadShapes(string shape1, string shape2, string shape3, string shap
     if (!textures[4].loadFromFile(shape5)) {
         std::cerr << "Error: No se pudo cargar " << shape5 << std::endl;
     }
-    float targetSize = 75.f; // Tama�o de celda
+    	// CHECK: Comentario innecesario o código muerto
+    float targetSize = 75.f; // Tama�o de celda
     for (int i = 0; i < 5; i++)
     {
         shapeSprites[i].setTexture(textures[i]);
@@ -43,6 +44,7 @@ void Shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf
         color.a = alpha;
         shapeSprites[shapeType].setColor(color);
         window.draw(shapeSprites[shapeType]);
+        // CHECK: Comentario innecesario o código muerto
         // Restaura el alpha a 255 para no afectar futuros draws
         color.a = 255;
         shapeSprites[shapeType].setColor(color);

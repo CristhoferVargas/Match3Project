@@ -19,7 +19,7 @@ public:
 	void setBackground();
 	void displayBackground(sf::RenderWindow& window);
 	int getSelectedItemIndex() { return selectedItemIndex; }
-	void MoveUp();
-	void MoveDown();
+	void MoveUp(); // CHECK: debe seguir el estandar de nombres para funciones
+	void MoveDown(); // CHECK: debe seguir el estandar de nombres para funciones
 };
 

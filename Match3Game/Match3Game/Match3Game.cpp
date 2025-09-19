@@ -28,6 +28,7 @@ bool inGameMusicStarted = false;
 
 void menuController(sf::Event ev)
 {
+	// CHECK: Lógica If muy compleja
 	if (ev.type == sf::Event::KeyPressed)
 	{
 		if ((ev.key.code == sf::Keyboard::Up) || sf::Keyboard::isKeyPressed(sf::Keyboard::W))
@@ -64,7 +65,8 @@ void menuController(sf::Event ev)
 		}
 	}
 }
-
+// CHECK: nombre escrito mal en ingles isAdjacent
+// CHECK: nombre poco descriptivo a, b
 bool areAdjacent(sf::Vector2i a, sf::Vector2i b) {
 	int dx = abs(a.x - b.x);
 	int dy = abs(a.y - b.y);
@@ -78,6 +80,7 @@ void gameLoop()
 		sf::Event event;
 		while (window.pollEvent(event))
 		{
+			// CHECK: Código muy anidado, máximo 3 anidaciones
 			if (event.type == sf::Event::Closed)
 				window.close();
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
@@ -85,6 +88,7 @@ void gameLoop()
 				areInScreen = 0;
 			}
 			if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+				// CHECK: Lógica If muy compleja
 				if (firstClick) {
 					click1 = sf::Mouse::getPosition(window);
 					firstClick = false;
@@ -133,6 +137,8 @@ int main()
 		sf::Event event;
 		while (window.pollEvent(event))
 		{
+			// CHECK: Código muy anidado, máximo 3 anidaciones
+
 			if (event.type == sf::Event::Closed)
 				window.close();
 			if (areInScreen == 0)
@@ -145,6 +151,7 @@ int main()
 			}
 			else if (areInScreen == 1)
 			{
+				// CHECK: Lógica If muy compleja
 				if (moves == 0) {
 					areInScreen = 2;
 				}

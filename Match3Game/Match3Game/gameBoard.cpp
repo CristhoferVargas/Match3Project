@@ -1,6 +1,6 @@
 #include "GameBoard.h"
 
-GameBoard::GameBoard(int r)
+GameBoard::GameBoard(int r)// CHECK: Nombre de variable poco descriptivo
 {
 	std::srand(static_cast<unsigned int>(std::time(0)));
 	for (int i = 0; i < 8; ++i)
@@ -8,6 +8,8 @@ GameBoard::GameBoard(int r)
 		for (int j = 0; j < 8; ++j)
 		{
 			int value;
+		    // CHECK: No se permite este tipo de ciclos, según las buenas practicas 
+			// CHECK: Código muy anidado, máximo 3 anidaciones
 			do {
 				value = std::rand() % 5;
 			} while (
@@ -32,6 +34,7 @@ GameBoard::~GameBoard()
 {
 	if (!font.loadFromFile("resources/fonts/panicko.ttf"))
 	{
+		// CHECK: Comentario innecesario o código muerto
 		// handle error
 	}
 }
@@ -61,6 +64,8 @@ void GameBoard::reRoll()
         for (int j = 0; j < 8; ++j)
         {
             int value;
+			// CHECK: No se permite este tipo de ciclos, según las buenas practicas
+			// CHECK: Código muy anidado, máximo 3 anidaciones
             do {
                 value = std::rand() % 5;
             } while (
@@ -91,6 +96,7 @@ bool GameBoard::checkMatches()
 	{
 		for (int j = 0; j < 6; ++j)
 		{
+			// CHECK: Código muy anidado, máximo 3 anidaciones
 			if (cells[i][j] == cells[i][j + 1] && cells[i][j] == cells[i][j + 2])
 			{
 				foundMatch = true;
@@ -108,6 +114,7 @@ bool GameBoard::checkMatches()
 	{
 		for (int i = 0; i < 6; ++i)
 		{
+			// CHECK: Código muy anidado, máximo 3 anidaciones
 			if (cells[i][j] == cells[i + 1][j] && cells[i][j] == cells[i + 2][j])
 			{
 				foundMatch = true;
@@ -130,6 +137,7 @@ void GameBoard::clearMatches()
 	{
 		for (int j = 0; j < 8; ++j)
 		{
+			// CHECK: Código muy anidado, máximo 3 anidaciones
 			if (matches[i][j])
 			{
 				cells[i][j] = -1;
@@ -148,6 +156,7 @@ void GameBoard::dropCells()
 		int emptyRow = 7;
 		for (int i = 7; i >= 0; --i)
 		{
+			// CHECK: Código muy anidado, máximo 3 anidaciones
 			if (cells[i][j] != -1)
 			{
 				cells[emptyRow][j] = cells[i][j];
@@ -161,6 +170,8 @@ void GameBoard::dropCells()
 		for (int i = emptyRow; i >= 0; --i)
 		{
 			int value;
+			// CHECK: No se permite este tipo de ciclos, según las buenas practicas
+			// CHECK: Código muy anidado, máximo 3 anidaciones
 			do {
 				value = std::rand() % 5;
 			} while (
@@ -196,6 +207,8 @@ void GameBoard::swapCells(int row1, int col1, int row2, int col2)
 bool GameBoard::hasPossibleMoves() {
 	for (int i = 0; i < 8; ++i) {
 		for (int j = 0; j < 8; ++j) {
+			// CHECK: Código muy anidado, máximo 3 anidaciones
+			// CHECK: Comentario innecesario o código muerto
 			// Intenta swap con derecha
 			if (j < 7) {
 				swapCells(i, j, i, j + 1);

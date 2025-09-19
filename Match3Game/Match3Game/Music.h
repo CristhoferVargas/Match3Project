@@ -3,8 +3,8 @@
 class Music
 {
 private:
-	sf::Music menuMusic[3];
-	sf::Music inGameMusic[3];
+	sf::Music menuMusic[3]; // CHECK: debe seguir el estandar de nombres para variables plurales
+	sf::Music inGameMusic[3]; // CHECK: debe seguir el estandar de nombres para variables plurales
 	sf::Music sfx[5];
 public:
 	Music();

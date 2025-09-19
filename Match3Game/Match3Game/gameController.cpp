@@ -4,6 +4,7 @@ GameController::GameController(float width, float height)
 {
     if (!font.loadFromFile("resources/fonts/panicko.ttf"))
 	{
+		// CHECK: Comentario innecesario o código muerto
 		// handle error
 	}
 	
