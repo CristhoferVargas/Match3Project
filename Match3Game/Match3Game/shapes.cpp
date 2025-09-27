@@ -21,8 +21,7 @@ void Shapes::loadShapes(string shape1, string shape2, string shape3, string shap
     if (!textures[4].loadFromFile(shape5)) {
         std::cerr << "Error: No se pudo cargar " << shape5 << std::endl;
     }
-    	// CHECK: Comentario innecesario o código muerto
-    float targetSize = 75.f; // Tama�o de celda
+    float targetSize = 75.f;
     for (int i = 0; i < 5; i++)
     {
         shapeSprites[i].setTexture(textures[i]);
@@ -35,18 +34,20 @@ void Shapes::loadShapes(string shape1, string shape2, string shape3, string shap
     }
 }
 
-void Shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf::Uint8 alpha)
+void Shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf::Uint8 alpha, sf::Vector2i specialCell, float time)
 {
     if (shapeType >= 0 && shapeType < 5)
     {
-        shapeSprites[shapeType].setPosition(x, y);
+        float offset = 0.f;
+        // Si es la celda especial, aplica desplazamiento animado solo en X
+        if (specialCell.x == x / 75 && specialCell.y == y / 75) {
+            offset = 8.f * sin(time * 3.f);
+        }
+        shapeSprites[shapeType].setPosition(x + offset, y);
         sf::Color color = shapeSprites[shapeType].getColor();
         color.a = alpha;
         shapeSprites[shapeType].setColor(color);
         window.draw(shapeSprites[shapeType]);
-        // CHECK: Comentario innecesario o código muerto
-        // Restaura el alpha a 255 para no afectar futuros draws
-        color.a = 255;
-        shapeSprites[shapeType].setColor(color);
+        shapeSprites[shapeType].setColor(sf::Color::White);
     }
 }

@@ -10,7 +10,9 @@ private:
 	sf::Text menu[MAX_NUMBER_OF_ITEMS];
 	sf::Texture backgroundTexture;
 	sf::Sprite backgroundSprite;
+	sf::Clock clock;
 	sf::Text lose[MAX_NUMBER_OF_ITEMS];
+	sf::Vector2f menuBasePositions[MAX_NUMBER_OF_ITEMS];
 public:
 	GameController(float width, float height);
 	~GameController();

@@ -1,2 +1,13 @@
-﻿  GameController.cpp
+﻿  Match3Game.cpp
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,57): warning C4244: 'argument': conversion from 'T' to 'float', possible loss of data
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,57): warning C4244:         with
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,57): warning C4244:         [
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,57): warning C4244:             T=unsigned int
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,57): warning C4244:         ]
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,37): warning C4244: 'argument': conversion from 'T' to 'float', possible loss of data
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,37): warning C4244:         with
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,37): warning C4244:         [
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,37): warning C4244:             T=unsigned int
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(21,37): warning C4244:         ]
+C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(195,12): warning C4244: 'argument': conversion from 'time_t' to 'unsigned int', possible loss of data
   Match3Game.vcxproj -> C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\x64\Debug\Match3Game.exe

@@ -138,6 +138,7 @@
   <ItemGroup>
     <ClInclude Include="GameBoard.h" />
     <ClInclude Include="GameController.h" />
+    <ClInclude Include="Match3Game.h" />
     <ClInclude Include="Music.h" />
     <ClInclude Include="Shapes.h" />
   </ItemGroup>

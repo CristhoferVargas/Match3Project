@@ -9,6 +9,7 @@ private:
 public:
 	Music();
 	~Music();
+	void stopAllMenuMusic();
 	void playMenuSound(int index);
 	void stopMenuSound(int index);
 	void playInGameSound(int index);
@@ -19,5 +20,6 @@ public:
 	sf::Music& getInGameMusic(int index);
 	void playRandomInGameMusic(int currentInGameMusic);
 	void playSFX(int index);
+	void stopAllInGameMusic();
 };
 

@@ -15,6 +15,7 @@ sf::Vector2i click1;
 sf::Vector2i click2;
 bool firstClick = true;
 int moves = 20;
+sf::Clock globalClock;
 
 sf::RenderWindow window(sf::VideoMode(800, 600), "Match 3 Game Menu");
 GameController menu(window.getSize().x, window.getSize().y);
@@ -25,45 +26,45 @@ Music musicController;
 int currentMenuMusic = -1;
 int currentInGameMusic = -1;
 bool inGameMusicStarted = false;
+sf::Vector2i specialCell(-1, -1); // Inicializa sin celda especial
+
+void handleMenuSelection(int selectedIndex) {
+    if (selectedIndex == 0) {
+        areInScreen = 1;
+        board.reRoll();
+        board.setPuntuation(0);
+        moves = 20;
+        musicController.playSFX(0);
+    } else if (selectedIndex == 2) {
+        window.close();
+    }
+    // Si hay más opciones, agrégalas aquí
+}
 
 void menuController(sf::Event ev)
 {
-	// CHECK: Lógica If muy compleja
-	if (ev.type == sf::Event::KeyPressed)
-	{
-		if ((ev.key.code == sf::Keyboard::Up) || sf::Keyboard::isKeyPressed(sf::Keyboard::W))
-		{
-			menu.MoveUp();
-			musicController.playSFX(1);
-		}
-		else if (ev.key.code == sf::Keyboard::Down || sf::Keyboard::isKeyPressed(sf::Keyboard::S))
-		{
-			menu.MoveDown();
-			musicController.playSFX(1);
-		}
-		else if (ev.key.code == sf::Keyboard::Return || sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
-		{
-			if (menu.getSelectedItemIndex() == 0)
-			{
-				areInScreen = 1;
-				board.reRoll();
-				board.setPuntuation(0);
-				moves = 20;
-				musicController.playSFX(0);
-			}
-			else if (menu.getSelectedItemIndex() == 1)
-			{
-			}
-			else if (menu.getSelectedItemIndex() == 2)
-			{
-				window.close();
-			}
-		}
-		else if (ev.key.code == sf::Keyboard::Escape)
-		{
-			window.close();
-		}
-	}
+    if (ev.type != sf::Event::KeyPressed)
+        return;
+
+    auto code = ev.key.code;
+    if (code == sf::Keyboard::Up || sf::Keyboard::isKeyPressed(sf::Keyboard::W)) {
+        menu.MoveUp();
+        musicController.playSFX(1);
+        return;
+    }
+    if (code == sf::Keyboard::Down || sf::Keyboard::isKeyPressed(sf::Keyboard::S)) {
+        menu.MoveDown();
+        musicController.playSFX(1);
+        return;
+    }
+    if (code == sf::Keyboard::Return || sf::Keyboard::isKeyPressed(sf::Keyboard::Space)) {
+        handleMenuSelection(menu.getSelectedItemIndex());
+        return;
+    }
+    if (code == sf::Keyboard::Escape) {
+        window.close();
+        return;
+    }
 }
 // CHECK: nombre escrito mal en ingles isAdjacent
 // CHECK: nombre poco descriptivo a, b
@@ -73,57 +74,120 @@ bool areAdjacent(sf::Vector2i a, sf::Vector2i b) {
 	return (dx + dy == 1);
 }
 
+void handleMouseClick(sf::Event& event) {
+    if (event.type != sf::Event::MouseButtonPressed || event.mouseButton.button != sf::Mouse::Left)
+        return;
+
+    if (firstClick) {
+        click1 = sf::Mouse::getPosition(window);
+        firstClick = false;
+        specialCell = sf::Vector2i(click1.x / 75, click1.y / 75);
+    } else {
+        click2 = sf::Mouse::getPosition(window);
+        firstClick = true;
+        sf::Vector2i cell1(click1.x / 75, click1.y / 75);
+        sf::Vector2i cell2(click2.x / 75, click2.y / 75);
+        if (areAdjacent(cell1, cell2)) {
+            board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+            if (board.checkMatches()) {
+                board.clearMatches();
+                board.dropCells();
+            } else {
+                board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+            }
+        }
+        click1 = sf::Vector2i(-1, -1);
+        click2 = sf::Vector2i(-1, -1);
+        specialCell = sf::Vector2i(-1, -1); // Reinicia la celda especial al segundo click
+    }
+}
+
+void processMouseClickGameLoop() {
+    if (firstClick) {
+        click1 = sf::Mouse::getPosition(window);
+        firstClick = false;
+        musicController.playSFX(2);
+        specialCell = sf::Vector2i(click1.x / 75, click1.y / 75); // Selecciona la celda especial
+        return;
+    }
+    click2 = sf::Mouse::getPosition(window);
+    firstClick = true;
+    sf::Vector2i cell1(click1.x / 75, click1.y / 75);
+    sf::Vector2i cell2(click2.x / 75, click2.y / 75);
+    if (areAdjacent(cell1, cell2)) {
+        board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+        if (board.checkMatches()) {
+            moves--;
+            musicController.playSFX(3);
+            board.clearMatches();
+            board.dropCells();
+        } else {
+            board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
+            musicController.playSFX(4);
+        }
+    } else {
+        musicController.playSFX(4);
+    }
+    click1 = sf::Vector2i(-1, -1);
+    click2 = sf::Vector2i(-1, -1);
+    specialCell = sf::Vector2i(-1, -1); // Reinicia la celda especial al segundo click
+}
+
 void gameLoop()
 {
-	while (areInScreen == 1)
-	{
-		sf::Event event;
-		while (window.pollEvent(event))
-		{
-			// CHECK: Código muy anidado, máximo 3 anidaciones
-			if (event.type == sf::Event::Closed)
-				window.close();
-			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
-			{
-				areInScreen = 0;
-			}
-			if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
-				// CHECK: Lógica If muy compleja
-				if (firstClick) {
-					click1 = sf::Mouse::getPosition(window);
-					firstClick = false;
-				} else {
-					click2 = sf::Mouse::getPosition(window);
-					firstClick = true;
-					sf::Vector2i cell1(click1.x / 75, click1.y / 75);
-					sf::Vector2i cell2(click2.x / 75, click2.y / 75);
-					if (areAdjacent(cell1, cell2)) {
-						board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
-						if (board.checkMatches()) {
-							board.clearMatches();
-							board.dropCells();
-						} else {
-							board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
-						}
-					}
-					click1 = sf::Vector2i(-1, -1);
-					click2 = sf::Vector2i(-1, -1);
-				}
-			}
-			window.clear();
-			board.setBackground();
-			board.displayBackground(window);
-			for (int i = 0; i < 8; i++)
-			{
-				for (int j = 0; j < 8; j++)
-				{
-					int shapeType = board.getCell(i, j);
-					shapeManager.drawShape(window, shapeType, j * 75, i * 75);
-				}
-			}
-			window.display();
-		}
-	}
+    while (areInScreen == 1)
+    {
+        sf::Event event;
+        while (window.pollEvent(event))
+        {
+            if (event.type == sf::Event::Closed) {
+                window.close();
+                continue;
+            }
+            if (moves == 0) {
+                areInScreen = 2;
+                continue;
+            }
+            musicController.stopMenuSound(currentMenuMusic);
+            currentMenuMusic = -1;
+
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::R) && moves > 0) {
+                board.reRoll();
+            }
+
+            if (!inGameMusicStarted) {
+                currentInGameMusic = rand() % 3;
+                musicController.playInGameSound(currentInGameMusic);
+                inGameMusicStarted = true;
+            }
+
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
+                areInScreen = 0;
+                musicController.stopInGameSound(currentInGameMusic);
+                currentInGameMusic = -1;
+                inGameMusicStarted = false;
+                continue;
+            }
+
+            if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+                processMouseClickGameLoop();
+            }
+        }
+
+        window.clear();
+        if (board.checkMatches()) {
+            musicController.playSFX(3);
+            board.clearMatches();
+            board.dropCells();
+        }
+        board.setBackground();
+        board.displayBackground(window);
+        for (int i = 0; i < 8; i++)
+            for (int j = 0; j < 8; j++)
+                shapeManager.drawShape(window, board.getCell(i, j), j * 75, i * 75);
+        board.drawText(window, moves);
+        window.display();
+    }
 }
 
 int main()
@@ -151,7 +215,6 @@ int main()
 			}
 			else if (areInScreen == 1)
 			{
-				// CHECK: Lógica If muy compleja
 				if (moves == 0) {
 					areInScreen = 2;
 				}
@@ -176,39 +239,10 @@ int main()
 					currentInGameMusic = -1;
 					inGameMusicStarted = false;
 				}
-				if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left)
-				{
-					if (firstClick)
-					{
-						click1 = sf::Mouse::getPosition(window);
-						firstClick = false;
-						musicController.playSFX(2);
-					}
-					else
-					{
-						click2 = sf::Mouse::getPosition(window);
-						firstClick = true;
-						sf::Vector2i cell1(click1.x / 75, click1.y / 75);
-						sf::Vector2i cell2(click2.x / 75, click2.y / 75);
-						if (areAdjacent(cell1, cell2)) {
-							board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
-							if (board.checkMatches()) {
 
-								moves--;
-								musicController.playSFX(3); // SFX 3 para el match
-								board.clearMatches();
-								board.dropCells();
-							} else {
-								board.swapCells(cell1.y, cell1.x, cell2.y, cell2.x);
-								musicController.playSFX(4);
-							}
-						}
-						else {
-							musicController.playSFX(4);
-						}
-						click1 = sf::Vector2i(-1, -1);
-						click2 = sf::Vector2i(-1, -1);
-					}
+				// SOLO ESTA LÍNEA para manejar el clic:
+				if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
+					processMouseClickGameLoop();
 				}
 			}
 			else if (areInScreen == 2) {
@@ -225,10 +259,8 @@ int main()
 			menu.displayBackground(window);
 			menu.drawTittleScreen(window);
 		}
-		else if (areInScreen == 1)
-		{
-			if (board.checkMatches())
-			{
+		else if (areInScreen == 1) {
+			if (board.checkMatches()) {
 				musicController.playSFX(3);
 				board.clearMatches();
 				board.dropCells();
@@ -236,17 +268,14 @@ int main()
 
 			board.setBackground();
 			board.displayBackground(window);
+
+			float t = globalClock.getElapsedTime().asSeconds();
 			for (int i = 0; i < 8; i++)
-			{
-				for (int j = 0; j < 8; j++)
-				{
-					int shapeType = board.getCell(i, j);
-					shapeManager.drawShape(window, shapeType, j * 75, i * 75);
-				}
-			}
-			board.drawText(window, moves);	
+                for (int j = 0; j < 8; j++)
+                    shapeManager.drawShape(window, board.getCell(i, j), j * 75, i * 75, 255, specialCell, t);
+			board.drawText(window, moves);
 		}
-		else if(areInScreen == 2) {
+		else if (areInScreen == 2) {
 			menu.displayBackground(window);
 			menu.drawLoseScreen(window, board.getPuntuation());
 		}

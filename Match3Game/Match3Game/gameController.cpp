@@ -1,11 +1,11 @@
 #include "GameController.h"
+#include <cmath>
+#include <SFML/System.hpp>
 
 GameController::GameController(float width, float height)
 {
     if (!font.loadFromFile("resources/fonts/panicko.ttf"))
 	{
-		// CHECK: Comentario innecesario o código muerto
-		// handle error
 	}
 	
 	menu[0].setFont(font);
@@ -13,18 +13,21 @@ GameController::GameController(float width, float height)
 	menu[0].setString("Start Game");
 	menu[0].setCharacterSize(50);
 	menu[0].setPosition(sf::Vector2f(width / 2 - menu[0].getGlobalBounds().width / 2, height / (MAX_NUMBER_OF_ITEMS + 1) * 1));
-	
+	menuBasePositions[0] = menu[0].getPosition();
+
 	menu[1].setFont(font);
 	menu[1].setFillColor(sf::Color::White);
 	menu[1].setString("Coming Soon");
 	menu[1].setCharacterSize(50);
 	menu[1].setPosition(sf::Vector2f(width / 2 - menu[1].getGlobalBounds().width / 2, height / (MAX_NUMBER_OF_ITEMS + 1) * 2));
+	menuBasePositions[1] = menu[1].getPosition();
 
 	menu[2].setFont(font);
 	menu[2].setFillColor(sf::Color::White);
 	menu[2].setString("Exit");
 	menu[2].setCharacterSize(50);
 	menu[2].setPosition(sf::Vector2f(width / 2 - menu[2].getGlobalBounds().width / 2, height / (MAX_NUMBER_OF_ITEMS + 1) * 3));
+	menuBasePositions[2] = menu[2].getPosition();
 	selectedItemIndex = 0;
 
 	lose[0].setFont(font);
@@ -49,11 +52,35 @@ GameController::~GameController()
 }
 void GameController::drawTittleScreen(sf::RenderWindow &window)
 {
-	for (int i = 0; i < MAX_NUMBER_OF_ITEMS; i++)
-	{
-		window.draw(menu[i]);
-	}
+    float time = clock.getElapsedTime().asSeconds();
+    float amplitude = 8.0f;
+    float speed = 3.0f;
 
+    for (int i = 0; i < MAX_NUMBER_OF_ITEMS; i++)
+    {
+        sf::Text temp = menu[i];
+        if (i == selectedItemIndex) {
+            // Movimiento vertical
+            sf::Vector2f basePos = menuBasePositions[i];
+            temp.setPosition(basePos.x, basePos.y + std::sin(time * speed) * amplitude);
+
+            // Efecto arcoíris
+            float r = std::sin(time * 2.0f) * 127 + 128;
+            float g = std::sin(time * 2.0f + 2.0f) * 127 + 128;
+            float b = std::sin(time * 2.0f + 4.0f) * 127 + 128;
+            temp.setFillColor(sf::Color(static_cast<sf::Uint8>(r), static_cast<sf::Uint8>(g), static_cast<sf::Uint8>(b)));
+
+            // Borde blanco
+            temp.setOutlineColor(sf::Color::White);
+            temp.setOutlineThickness(3.f); // Puedes ajustar el grosor
+        }
+        else {
+            temp.setFillColor(menu[i].getFillColor());
+            temp.setPosition(menuBasePositions[i]);
+            temp.setOutlineThickness(0.f); // Sin borde para los no seleccionados
+        }
+        window.draw(temp);
+    }
 }
 
 void GameController::drawLoseScreen(sf::RenderWindow& window, int puntuation)
