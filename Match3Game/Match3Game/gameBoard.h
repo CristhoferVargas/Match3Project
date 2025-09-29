@@ -3,8 +3,18 @@
 #include <cstdlib>
 #include <ctime>
 #include <SFML/Graphics.hpp>
+#include "Shapes.h"
 
 #define MAX_NUMBER_OF_ITEMS 3
+
+struct FallingPiece {
+    int type;
+    int col;
+    int rowFrom;
+    int rowTo;
+    float yAnim;
+    bool active;
+};
 
 class GameBoard
 {
@@ -16,6 +26,8 @@ private:
 	sf::Sprite backgroundSprite;
 	int puntuation = 0;
 	sf::Text text[MAX_NUMBER_OF_ITEMS];
+	std::vector<FallingPiece> fallingPieces;
+	int EMPTY = -1;
 public:
 	GameBoard(int r);
 	~GameBoard();
@@ -32,6 +44,13 @@ public:
 	void setBackground();
 	void displayBackground(sf::RenderWindow& window);
 	void swapCells(int row1, int col1, int row2, int col2);
-	bool hasPossibleMoves();// CHECK: Función sin implementar
+	bool hasPossibleMoves();
+	void drawFalling(Shapes& shapeManager, sf::RenderWindow& window);
+	void updateFallingCells(int row, int col);
+	void startFalling(int col, int rowFrom, int rowTo, int type);
+	void updateFalling(float deltaTime);
+	bool isPieceFalling(int x, int y) const;
+	bool isAnyPieceFalling() const;
+	// CHECK: Función sin implementar
 };
 

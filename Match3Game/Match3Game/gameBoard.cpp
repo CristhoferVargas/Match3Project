@@ -149,45 +149,43 @@ void GameBoard::clearMatches()
 	}
 }
 
-void GameBoard::dropCells()
-{
-	for (int j = 0; j < 8; ++j)
-	{
-		int emptyRow = 7;
-		for (int i = 7; i >= 0; --i)
-		{
-			// CHECK: Código muy anidado, máximo 3 anidaciones
-			if (cells[i][j] != -1)
-			{
-				cells[emptyRow][j] = cells[i][j];
-				if (emptyRow != i)
-				{
-					cells[i][j] = -1;
-				}
-				emptyRow--;
+void GameBoard::dropCells() {
+	for (int col = 0; col < 8; ++col) {
+		struct Item { int type; int rowFrom; };
+		std::vector<Item> items;
+		for (int r = 7; r >= 0; --r) {
+			if (cells[r][col] != -1) {
+				items.push_back({ cells[r][col], r });
 			}
 		}
-		for (int i = emptyRow; i >= 0; --i)
-		{
-			int value;
-			// CHECK: No se permite este tipo de ciclos, según las buenas practicas
-			// CHECK: Código muy anidado, máximo 3 anidaciones
-			do {
-				value = std::rand() % 5;
-			} while (
-				(i <= 5 && value == cells[i+1][j] && value == cells[i+2][j]) ||
-				(j >= 2 && value == cells[i][j-1] && value == cells[i][j-2])
-			);
-			cells[i][j] = value;
+
+		int writeRow = 7;
+		for (const auto& it : items) {
+			if (it.rowFrom == writeRow) {
+			}
+			else {
+				startFalling(col, it.rowFrom, writeRow, it.type);
+				cells[it.rowFrom][col] = -1;
+			}
+			--writeRow;
+		}
+
+		int holes = writeRow + 1;
+		for (int k = 0; k < holes; ++k) {
+			int type = rand() % 5;
+			int rowFrom = -1 - k;
+			int rowTo = holes - 1 - k;
+			startFalling(col, rowFrom, rowTo, type);
 		}
 	}
 }
+
+
 
 void GameBoard::setBackground()
 {
 	if (!backgroundTexture.loadFromFile("resources/images/inGameBackground.png"))
 	{
-		// handle error
 	}
 	backgroundSprite.setTexture(backgroundTexture);
 	backgroundSprite.setScale(800.f / backgroundTexture.getSize().x, 600.f / backgroundTexture.getSize().y);
@@ -207,9 +205,6 @@ void GameBoard::swapCells(int row1, int col1, int row2, int col2)
 bool GameBoard::hasPossibleMoves() {
 	for (int i = 0; i < 8; ++i) {
 		for (int j = 0; j < 8; ++j) {
-			// CHECK: Código muy anidado, máximo 3 anidaciones
-			// CHECK: Comentario innecesario o código muerto
-			// Intenta swap con derecha
 			if (j < 7) {
 				swapCells(i, j, i, j + 1);
 				if (checkMatches()) {
@@ -218,7 +213,6 @@ bool GameBoard::hasPossibleMoves() {
 				}
 				swapCells(i, j, i, j + 1);
 			}
-			// Intenta swap con abajo
 			if (i < 7) {
 				swapCells(i, j, i + 1, j);
 				if (checkMatches()) {
@@ -229,5 +223,78 @@ bool GameBoard::hasPossibleMoves() {
 			}
 		}
 	}
+	return false;
+}
+
+void GameBoard::drawFalling(Shapes& shapeManager, sf::RenderWindow& window) {
+	for (size_t i = 0; i < fallingPieces.size(); ++i) {
+		const FallingPiece& fp = fallingPieces[i];
+		if (fp.active) {
+			shapeManager.drawShape(window, fp.type, fp.col * 75, static_cast<int>(fp.yAnim),
+				255, sf::Vector2i(-1, -1), 0.f);
+		}
+	}
+}
+
+void GameBoard::updateFallingCells(int row, int col) {
+	if (cells[row][col] == EMPTY) return;
+
+	int destRow = row;
+	for (int i = row + 1; i < 8; ++i) {
+		if (cells[i][col] == EMPTY) destRow = i;
+		else break;
+	}
+
+	if (destRow > row) {
+		startFalling(col, row, destRow, cells[row][col]);
+		cells[row][col] = EMPTY;
+	}
+}
+
+void GameBoard::startFalling(int col, int rowFrom, int rowTo, int type) {
+	FallingPiece fp;
+	fp.type = type;
+	fp.col = col;
+	fp.rowFrom = rowFrom;
+	fp.rowTo = rowTo;
+	fp.yAnim = rowFrom * 75.f;
+	fp.active = true;
+	fallingPieces.push_back(fp);
+}
+
+void GameBoard::updateFalling(float deltaTime) {
+	const float fallSpeed = 400.f;
+
+	for (auto& fp : fallingPieces) {
+		if (!fp.active) continue;
+
+		const float targetY = fp.rowTo * 75.f;
+		fp.yAnim += fallSpeed * deltaTime;
+
+		if (fp.yAnim >= targetY) {
+			fp.yAnim = targetY;
+
+			cells[fp.rowTo][fp.col] = fp.type;
+			fp.active = false;
+		}
+	}
+
+	fallingPieces.erase(
+		std::remove_if(fallingPieces.begin(), fallingPieces.end(),
+			[](const FallingPiece& fp) { return !fp.active; }),
+		fallingPieces.end()
+	);
+}
+
+bool GameBoard::isPieceFalling(int x, int y) const {
+	for (const auto& fp : fallingPieces) {
+		if (fp.active && fp.col == x && fp.rowTo == y) return true;
+	}
+	return false;
+}
+
+bool GameBoard::isAnyPieceFalling() const {
+	for (const auto& fp : fallingPieces)
+		if (fp.active) return true;
 	return false;
 }

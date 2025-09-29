@@ -36,10 +36,10 @@ void Shapes::loadShapes(string shape1, string shape2, string shape3, string shap
 
 void Shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf::Uint8 alpha, sf::Vector2i specialCell, float time)
 {
+    if (shapeType == -1) return;
     if (shapeType >= 0 && shapeType < 5)
     {
         float offset = 0.f;
-        // Si es la celda especial, aplica desplazamiento animado solo en X
         if (specialCell.x == x / 75 && specialCell.y == y / 75) {
             offset = 8.f * sin(time * 3.f);
         }
