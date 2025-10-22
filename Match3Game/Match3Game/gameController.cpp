@@ -46,10 +46,31 @@ GameController::GameController(float width, float height)
 	lose[2].setString("Retry");
 	lose[2].setCharacterSize(50);
 	lose[2].setPosition(sf::Vector2f(width / 2 - lose[2].getGlobalBounds().width / 2, height / (MAX_NUMBER_OF_ITEMS + 1) * 3));
+
+    for (int i = 0; i < MAX_LEVELS; ++i) {
+        levelSelector[i].setFont(font);
+        levelSelector[i].setFillColor(sf::Color::White);
+        levelSelector[i].setCharacterSize(50);
+        std::string label;
+        if (i == 0) {
+            label = "Level Selection";
+        } else if (i == MAX_LEVELS - 1) {
+            label = "Return";
+        } else {
+            label = "";
+        }
+        levelSelector[i].setString(label);
+
+        int rowIndex = std::min(i, MAX_NUMBER_OF_ITEMS - 1);
+        levelSelector[i].setPosition(
+            sf::Vector2f(width / 2 - levelSelector[i].getGlobalBounds().width / 2, height / (MAX_NUMBER_OF_ITEMS + 1) * (rowIndex + 1)));
+    }
 }
+
 GameController::~GameController()
 {
 }
+
 void GameController::drawTittleScreen(sf::RenderWindow &window)
 {
     float time = clock.getElapsedTime().asSeconds();
@@ -60,23 +81,58 @@ void GameController::drawTittleScreen(sf::RenderWindow &window)
     {
         sf::Text temp = menu[i];
         if (i == selectedItemIndex) {
-            // Movimiento vertical
             sf::Vector2f basePos = menuBasePositions[i];
             temp.setPosition(basePos.x, basePos.y + std::sin(time * speed) * amplitude);
 
-            // Efecto arcoíris
             float r = std::sin(time * 2.0f) * 127 + 128;
             float g = std::sin(time * 2.0f + 2.0f) * 127 + 128;
             float b = std::sin(time * 2.0f + 4.0f) * 127 + 128;
             temp.setFillColor(sf::Color(static_cast<sf::Uint8>(r), static_cast<sf::Uint8>(g), static_cast<sf::Uint8>(b)));
 
-            // Borde blanco
             temp.setOutlineColor(sf::Color::White);
             temp.setOutlineThickness(3.f);
         }
         else {
             temp.setFillColor(menu[i].getFillColor());
             temp.setPosition(menuBasePositions[i]);
+            temp.setOutlineThickness(0.f);
+        }
+        window.draw(temp);
+    }
+}
+
+void GameController::drawLevelSelector(sf::RenderWindow& window)
+{
+    float time = clock.getElapsedTime().asSeconds();
+    float amplitude = 8.0f;
+    float speed = 3.0f;
+
+    levelSelector[1].setString("Selected Level: " + std::to_string(selectedLevel));
+    {
+        float centerX = window.getSize().x / 2.f;
+        float newX = centerX - levelSelector[1].getGlobalBounds().width / 2.f;
+        float currentY = levelSelector[1].getPosition().y;
+        levelSelector[1].setPosition(newX, currentY);
+    }
+
+    for (int i = 0; i < MAX_LEVELS; i++)
+    {
+        sf::Text temp = levelSelector[i];
+        if (i == selectedItemIndex) {
+            sf::Vector2f basePos = levelSelector[i].getPosition();
+            temp.setPosition(basePos.x, basePos.y + std::sin(time * speed) * amplitude);
+
+            float r = std::sin(time * 2.0f) * 127 + 128;
+            float g = std::sin(time * 2.0f + 2.0f) * 127 + 128;
+            float b = std::sin(time * 2.0f + 4.0f) * 127 + 128;
+            temp.setFillColor(sf::Color(static_cast<sf::Uint8>(r), static_cast<sf::Uint8>(g), static_cast<sf::Uint8>(b)));
+
+            temp.setOutlineColor(sf::Color::White);
+            temp.setOutlineThickness(3.f);
+        }
+        else {
+            temp.setFillColor(levelSelector[i].getFillColor());
+            temp.setPosition(levelSelector[i].getPosition());
             temp.setOutlineThickness(0.f);
         }
         window.draw(temp);
@@ -114,7 +170,7 @@ void GameController::drawLoseScreen(sf::RenderWindow& window, int puntuation)
     }
 }
 
-void GameController::MoveUp(bool isLoseMenu)
+void GameController::moveUp(bool isLoseMenu)
 {
     if (selectedItemIndex - 1 >= 0)
     {
@@ -128,7 +184,7 @@ void GameController::MoveUp(bool isLoseMenu)
     }
 }
 
-void GameController::MoveDown(bool isLoseMenu)
+void GameController::moveDown(bool isLoseMenu)
 {
     if (selectedItemIndex + 1 < MAX_NUMBER_OF_ITEMS)
     {
@@ -139,6 +195,30 @@ void GameController::MoveDown(bool isLoseMenu)
             menu[selectedItemIndex].setFillColor(sf::Color::White);
             selectedItemIndex++;
         }
+    }
+}
+
+void GameController::moveRight()
+{
+    if (selectedLevel < MAX_LEVELS)
+    {
+        int currentIndex = selectedLevel - 1;
+        if (currentIndex >= 0 && currentIndex < MAX_LEVELS)
+            levelSelector[currentIndex].setFillColor(sf::Color::White);
+
+        selectedLevel++;
+    }
+}
+
+void GameController::moveLeft()
+{
+    if (selectedLevel - 1 >= 1)
+    {
+        int currentIndex = selectedLevel - 1;
+        if (currentIndex >= 0 && currentIndex < MAX_LEVELS)
+            levelSelector[currentIndex].setFillColor(sf::Color::White);
+
+        selectedLevel--;
     }
 }
 

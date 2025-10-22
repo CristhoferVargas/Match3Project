@@ -131,16 +131,20 @@
   <ItemGroup>
     <ClCompile Include="GameBoard.cpp" />
     <ClCompile Include="GameController.cpp" />
+    <ClCompile Include="IceShape.cpp" />
     <ClCompile Include="Match3Game.cpp" />
     <ClCompile Include="Music.cpp" />
     <ClCompile Include="Shapes.cpp" />
+    <ClCompile Include="SpecialShapes.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="GameBoard.h" />
     <ClInclude Include="GameController.h" />
+    <ClInclude Include="IceShape.h" />
     <ClInclude Include="Match3Game.h" />
     <ClInclude Include="Music.h" />
     <ClInclude Include="Shapes.h" />
+    <ClInclude Include="SpecialShapes.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
