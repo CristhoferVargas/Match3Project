@@ -13,16 +13,23 @@ using namespace std;
 
 static void applyIceSpecial(GameBoard& board, IceShape& ice, int addPerHit)
 {
+    // NOTE: Always use brackets in for or if statements block
     for (int r = 0; r < 8; ++r)
         for (int c = 0; c < 8; ++c) {
+            // NOTE: Always use brackets in for or if statements block
+            // NOTE: Code too nested
             if (board.getCell(r, c) != ice.getShapeType()) continue;
+
             bool adj = (r > 0 && board.getMatches(r - 1, c)) ||
-                (r < 7 && board.getMatches(r + 1, c)) ||
-                (c > 0 && board.getMatches(r, c - 1)) ||
-                (c < 7 && board.getMatches(r, c + 1));
+            (r < 7 && board.getMatches(r + 1, c)) ||
+            (c > 0 && board.getMatches(r, c - 1)) ||
+            (c < 7 && board.getMatches(r, c + 1));
+            // NOTE: Always use brackets in for or if statements block
             if (adj) ice.doSpecialEffect(c, r, addPerHit);
         }
-    for (int r = 0; r < 8; ++r)
+// NOTE: Always use brackets in for or if statements block
+for (int r = 0; r < 8; ++r)
+// NOTE: Always use brackets in for or if statements block
         for (int c = 0; c < 8; ++c)
             if (ice.getHealth(c, r) > 2) board.setMatch(r, c, true);
 }
@@ -31,9 +38,13 @@ static void drawIceOverlay(sf::RenderWindow& window, GameBoard& board, IceShape&
 {
     for (int r = 0; r < 8; ++r)
         for (int c = 0; c < 8; ++c) {
+            // NOTE: Always use brackets in for or if statements block
+            // NOTE: Code too nested
             if (board.getCell(r, c) != ice.getShapeType()) continue;
             int h = ice.getHealth(c, r);
             int a = 255 - 80 * h;
+            // NOTE: Always use brackets in for or if statements block
+            // NOTE: Code too nested
             if (a < 0) a = 0;
             ice.drawShape(window, c * cellSize, r * cellSize, static_cast<sf::Uint8>(a));
         }
@@ -72,6 +83,7 @@ IceShape iceShape(5);
 
 static void handleLevel4ScoreReached()
 {
+    // NOTE: Always use brackets in for or if statements block
     if (!level4Mode || board == nullptr) return;
     int score = board->getPuntuation();
     if (level4TargetScore > 0 && score >= level4TargetScore)
@@ -80,7 +92,9 @@ static void handleLevel4ScoreReached()
         moves += addMoves;
         int increase = (std::rand() % (addedMaxLimit - addedMinLimit + 1)) + addedMinLimit;
         level4TargetScore += increase;
+        // NOTE: Always use brackets in for or if statements block
         if (level4TargetScore <= score) level4TargetScore = score + 1;
+        // NOTE: Always use brackets in for or if statements block
         if (board) board->setScoreToAchieve(level4TargetScore);
         roundsPlayed++;
         if (roundsPlayed <= 5) {
@@ -95,6 +109,7 @@ static void handleLevel4ScoreReached()
 void handleMenuSelection(int selectedIndex) {
     if (selectedIndex == 0) {
         areInScreen = 1;
+        // NOTE: Always use brackets in for or if statements block
         if (board) board->reRoll();
         musicController.playSFX(0);
     }
@@ -105,6 +120,7 @@ void handleMenuSelection(int selectedIndex) {
 
 void menuController(sf::Event ev)
 {
+    // NOTE: Always use brackets in for or if statements block
     if (ev.type != sf::Event::KeyPressed) return;
     auto code = ev.key.code;
     if (code == sf::Keyboard::Up || code == sf::Keyboard::W) { menu.moveUp(false); musicController.playSFX(1); return; }
@@ -115,6 +131,7 @@ void menuController(sf::Event ev)
 
 void levelSelectorController(sf::Event ev)
 {
+    // NOTE: Always use brackets in for or if statements block
     if (ev.type != sf::Event::KeyPressed) return;
     auto code = ev.key.code;
     if (code == sf::Keyboard::Up || code == sf::Keyboard::W) { menu.moveUp(false); musicController.playSFX(1); return; }
@@ -191,6 +208,7 @@ bool areAdjacent(sf::Vector2i a, sf::Vector2i b) {
 }
 
 void handleMouseClick(sf::Event& event) {
+    // NOTE: Always use brackets in for or if statements block
     if (event.type != sf::Event::MouseButtonPressed || event.mouseButton.button != sf::Mouse::Left) return;
     if (firstClick) {
         click1 = sf::Mouse::getPosition(window);
@@ -256,6 +274,7 @@ void processMouseClickGameLoop() {
             if (!board->isTimerActive()) {
                 moves--;
             }
+            // NOTE: Always use brackets in for or if statements block
             if (menu.getSelectedLevel() == 3) board->addTime(2.0f);
             musicController.playSFX(3);
             applyIceSpecial(*board, iceShape, 1);
@@ -311,6 +330,7 @@ void gameLoop()
 
         bool anyFalling = board->isAnyPieceFalling();
         if (!anyFalling && board && board->checkMatches()) {
+            // NOTE: Always use brackets in for or if statements block
             if (menu.getSelectedLevel() == 3) board->addTime(2.0f);
             musicController.playSFX(3);
             applyIceSpecial(*board, iceShape, 1);
@@ -324,7 +344,9 @@ void gameLoop()
         board->displayBackground(window);
 
         const float dt = frameClock.restart().asSeconds();
+        // NOTE: Always use brackets in for or if statements block
         if (board) board->setTimerEnabled(areInScreen == 2);
+        // NOTE: Always use brackets in for or if statements block
         if (board) board->updateFalling(dt);
 
         if (!timeUpHandled && board && board->isTimeUp()) {
@@ -333,10 +355,11 @@ void gameLoop()
             areInScreen = 3;
             continue;
         }
-
+        // NOTE: Always use brackets in for or if statements block
         for (int i = 0; i < 8; ++i)
             for (int j = 0; j < 8; ++j) {
                 int v = board->getCell(i, j);
+                // NOTE: Always use brackets in for or if statements block
                 if (v != -1)
                     shapeManager.drawShape(window, v, j * 75, i * 75);
             }
@@ -351,6 +374,7 @@ void gameLoop()
 
 void loseMenuController(sf::Event ev)
 {
+    // NOTE: Always use brackets in for or if statements block
     if (ev.type != sf::Event::KeyPressed) return;
     auto code = ev.key.code;
     if (code == sf::Keyboard::Up || code == sf::Keyboard::isKeyPressed(sf::Keyboard::W)) { menu.moveUp(true); musicController.playSFX(1); return; }
@@ -379,6 +403,7 @@ void loseMenuController(sf::Event ev)
                     moves = level4InitialMoves;
                     int targetIncrement = (std::rand() % (750 - 250 + 1)) + 250;
                     level4TargetScore += targetIncrement;
+                    // NOTE: Always use brackets in for or if statements block
                     if (board) board->setScoreToAchieve(level4TargetScore);
                 }
                 else {
@@ -413,6 +438,7 @@ int main()
         sf::Event event;
         while (window.pollEvent(event))
         {
+            // NOTE: Always use brackets in for or if statements block
             if (event.type == sf::Event::Closed) window.close();
 
             if (areInScreen == 0) {
@@ -430,14 +456,18 @@ int main()
             else if (areInScreen == 2) {
                 if (moves == 0) { areInScreen = 3; }
                 musicController.stopMenuSound(currentMenuMusic); currentMenuMusic = -1;
+                // NOTE: Code too nested
                 if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) { if (moves > 0) { board->reRoll(); iceShape.resetHealth(); } }
+                // NOTE: Code too nested
                 if (!inGameMusicStarted) {
                     currentInGameMusic = rand() % 3; musicController.playInGameSound(currentInGameMusic); inGameMusicStarted = true;
                 }
+                // NOTE: Code too nested
                 if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
                     areInScreen = 0; musicController.stopInGameSound(currentInGameMusic);
                     currentInGameMusic = -1; inGameMusicStarted = false;
                 }
+                // NOTE: Code too nested
                 if (sf::Keyboard::isKeyPressed(sf::Keyboard::Y)) { areInScreen = 3; }
                 if (event.type == sf::Event::MouseButtonPressed && event.mouseButton.button == sf::Mouse::Left) {
                     processMouseClickGameLoop();
@@ -453,7 +483,9 @@ int main()
         }
 
         const float dt = frameClock.restart().asSeconds();
+        // NOTE: Always use brackets in for or if statements block
         if (board) board->setTimerEnabled(areInScreen == 2);
+        // NOTE: Always use brackets in for or if statements block
         if (board) board->updateFalling(dt);
         if (!timeUpHandled && board && board->isTimeUp()) {
             timeUpHandled = true;
@@ -485,9 +517,11 @@ int main()
             board->setBackground();
             board->displayBackground(window);
             const float t = timeClock.getElapsedTime().asSeconds();
+            // NOTE: Always use brackets in for or if statements block
             for (int i = 0; i < 8; i++)
                 for (int j = 0; j < 8; j++) {
                     int v = board->getCell(i, j);
+                    // NOTE: Always use brackets in for or if statements block
                     if (v != -1)
                         shapeManager.drawShape(window, v, j * 75, i * 75, 255, specialCell, t);
                 }
