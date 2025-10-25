@@ -6,6 +6,7 @@ GameController::GameController(float width, float height)
 {
     if (!font.loadFromFile("resources/fonts/panicko.ttf"))
 	{
+        // NOTE: Complete this code it is important deal with errors
 	}
 	
 	menu[0].setFont(font);

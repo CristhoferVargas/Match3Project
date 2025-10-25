@@ -20,6 +20,7 @@ class GameBoard
 {
 private:
 	int cells[8][8];
+	// NOTE: Check the correct boolean variables or function names
 	bool matches[8][8];
 	int spawned[8][8]{};
 	bool formsMatchAt(int r, int c) const;
@@ -33,6 +34,7 @@ private:
 	sf::Clock timer;
 	sf::Time timeLimit = sf::seconds(0);
 	sf::Time remainingTime = sf::seconds(0);
+	// NOTE: Check the correct boolean variables or function names
 	bool timerActive = false;
 	bool timerConfigured = false;
 	sf::Text timeText;
@@ -73,6 +75,7 @@ public:
 	void setScoreToAchieve(int score);
 	void setMovesLimit(int moves);
 	int getCells(int x, int y);
+	// NOTE: Check the correct boolean variables or function names
 	bool getMatches(int x, int y);
 	void setMatch(int x, int y, bool val);
 	void dampenCombos();

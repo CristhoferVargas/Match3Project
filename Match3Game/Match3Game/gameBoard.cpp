@@ -2,6 +2,7 @@
 
 static int randTypeWeighted(int iceType) {
     int r = std::rand() % 26;
+    // NOTE: Always use brackets in for or if statements block
     if (r == 25) return iceType;
     return r / 5;
 }
@@ -9,10 +10,12 @@ static int randTypeWeighted(int iceType) {
 GameBoard::GameBoard(int r)
 {
     std::srand(static_cast<unsigned int>(std::time(0)));
+    // NOTE: Always use brackets in for or if statements block
     for (int i = 0; i < 8; ++i)
         for (int j = 0; j < 8; ++j) {
             spawned[i][j] = false;
             int value;
+            // NOTE: No use do while in this course
             do {
                 value = randTypeWeighted(5);
             } while (
@@ -40,13 +43,14 @@ GameBoard::~GameBoard()
 {
     if (!font.loadFromFile("resources/fonts/panicko.ttf"))
     {
+        // NOTE: Complete this code it is important deal with errors
     }
 }
 void GameBoard::drawText(sf::RenderWindow& window, int moves)
 {
     int width = window.getSize().x;
     int height = window.getSize().y;
-
+    //NOTE: This part was repeated 8 times without change
     if (scoreToAchieve > 0) {
         text[0].setString("Score: \n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
     }
@@ -129,11 +133,14 @@ void GameBoard::drawText(sf::RenderWindow& window, int moves)
 void GameBoard::reRoll()
 {
     const int ICE_TYPE = 5;
+    // NOTE: Always use brackets in for or if statements block
     for (int i = 0; i < 8; ++i)
         for (int j = 0; j < 8; ++j) {
             spawned[i][j] = false;
+            // NOTE: Code too nested
             if (cells[i][j] == ICE_TYPE) { matches[i][j] = false; continue; }
             int value;
+            // NOTE: No use do while in this course
             do {
                 value = randTypeWeighted(ICE_TYPE);
             } while (
@@ -159,11 +166,13 @@ void GameBoard::printBoard()
 }
 bool GameBoard::checkMatches()
 {
+    // NOTE: Check the correct boolean variables or function names
     bool foundMatch = false;
     for (int i = 0; i < 8; ++i)
     {
         for (int j = 0; j < 6; ++j)
         {
+            // NOTE: Code too nested
             if (cells[i][j] == cells[i][j + 1] && cells[i][j] == cells[i][j + 2])
             {
                 foundMatch = true;
@@ -181,6 +190,7 @@ bool GameBoard::checkMatches()
     {
         for (int i = 0; i < 6; ++i)
         {
+            // NOTE: Code too nested
             if (cells[i][j] == cells[i + 1][j] && cells[i][j] == cells[i + 2][j])
             {
                 foundMatch = true;
@@ -199,8 +209,10 @@ bool GameBoard::checkMatches()
 
 void GameBoard::clearMatches()
 {
+    // NOTE: Always use brackets in for or if statements block
     for (int i = 0; i < 8; ++i)
         for (int j = 0; j < 8; ++j)
+    // NOTE: Code too nested
             if (matches[i][j]) {
                 cells[i][j] = -1;
                 matches[i][j] = false;
@@ -216,13 +228,16 @@ void GameBoard::dropCells() {
         struct Item { int type; int rowFrom; };
         std::vector<Item> items;
         for (int r = 7; r >= 0; --r) {
+            // NOTE: Code too nested
             if (cells[r][col] != -1) {
                 items.push_back({ cells[r][col], r });
             }
         }
 
         int writeRow = 7;
+        // NOTE: Code statement no used in this course
         for (const auto& it : items) {
+            // NOTE: Code too nested
             if (it.rowFrom == writeRow) {
             }
             else {
@@ -246,6 +261,7 @@ void GameBoard::setBackground()
 {
     if (!backgroundTexture.loadFromFile("resources/images/inGameBackground.png"))
     {
+        // NOTE: Complete this code it is important deal with errors
     }
     backgroundSprite.setTexture(backgroundTexture);
     backgroundSprite.setScale(800.f / backgroundTexture.getSize().x, 600.f / backgroundTexture.getSize().y);
@@ -265,6 +281,7 @@ void GameBoard::swapCells(int row1, int col1, int row2, int col2)
 bool GameBoard::hasPossibleMoves() {
     for (int i = 0; i < 8; ++i) {
         for (int j = 0; j < 8; ++j) {
+            // NOTE: Code too nested
             if (j < 7) {
                 swapCells(i, j, i, j + 1);
                 if (checkMatches()) {
@@ -345,14 +362,19 @@ void GameBoard::updateFallingCells(int row, int col) {
 }
 
 bool GameBoard::isPieceFalling(int x, int y) const {
+    // NOTE: Code statement no used in this course
     for (const auto& fp : fallingPieces) {
+        // NOTE: Complete this code it is important deal with errors
         if (fp.active && fp.col == x && fp.rowTo == y) return true;
     }
     return false;
 }
 
 bool GameBoard::isAnyPieceFalling() const {
+    // NOTE: Always use brackets in for or if statements block
+    // NOTE: Code statement no used in this course
     for (const auto& fp : fallingPieces)
+    // NOTE: Always use brackets in for or if statements block
         if (fp.active) return true;
     return false;
 }
@@ -366,6 +388,7 @@ void GameBoard::startTimer(int seconds) {
 }
 
 void GameBoard::resetTimer() {
+    // NOTE: Complete this code it is important deal with errors
     if (!timerConfigured) return;
     remainingTime = timeLimit;
     timer.restart();
@@ -373,16 +396,20 @@ void GameBoard::resetTimer() {
 }
 
 void GameBoard::stopTimer() {
+    // NOTE: Complete this code it is important deal with errors
     if (!timerConfigured) return;
     if (timerActive) {
         sf::Time elapsed = timer.getElapsedTime();
+        // NOTE: Always use brackets in for or if statements block
         if (elapsed >= remainingTime) remainingTime = sf::seconds(0);
+        // NOTE: Always use brackets in for or if statements block
         else remainingTime -= elapsed;
         timerActive = false;
     }
 }
 
 void GameBoard::setTimerEnabled(bool enabled) {
+    // NOTE: Always use brackets in for or if statements block
     if (!timerConfigured) return;
     if (enabled) {
         if (!timerActive && remainingTime > sf::seconds(0)) {
@@ -393,7 +420,9 @@ void GameBoard::setTimerEnabled(bool enabled) {
     else {
         if (timerActive) {
             sf::Time elapsed = timer.getElapsedTime();
+            // NOTE: Always use brackets in for or if statements block
             if (elapsed >= remainingTime) remainingTime = sf::seconds(0);
+            // NOTE: Always use brackets in for or if statements block
             else remainingTime -= elapsed;
             timerActive = false;
         }
@@ -405,27 +434,31 @@ bool GameBoard::isTimerActive() const {
 }
 
 bool GameBoard::isTimeUp() const {
+    // NOTE: Always use brackets in for or if statements block
     if (!timerConfigured) return false;
     if (timerActive) {
         return timer.getElapsedTime() >= remainingTime;
     }
-    else {
+    else {// NOTE: innecesary else
         return remainingTime <= sf::seconds(0);
     }
 }
 
 sf::Time GameBoard::getElapsedTime() {
+    // NOTE: Complete this code it is important deal with errors
     if (!timerConfigured) return sf::seconds(0);
     if (!timerActive) {
         return remainingTime < sf::seconds(0) ? sf::seconds(0) : remainingTime;
     }
     sf::Time elapsed = timer.getElapsedTime();
+    // NOTE: Complete this code it is important deal with errors
     if (elapsed >= remainingTime) return sf::seconds(0);
     return remainingTime - elapsed;
 }
 
 void GameBoard::drawTime(sf::RenderWindow& window) {
     sf::Time remaining = getElapsedTime();
+    // NOTE: Complete this code it is important deal with errors
     if (remaining <= sf::seconds(0)) return;
 
     int totalSeconds = static_cast<int>(remaining.asSeconds());
@@ -442,8 +475,10 @@ void GameBoard::drawTime(sf::RenderWindow& window) {
 }
 
 void GameBoard::addTime(float seconds) {
+    // NOTE: Complete this code it is important deal with errors
     if (!timerConfigured) return;
     remainingTime += sf::seconds(seconds);
+    // NOTE: Complete this code it is important deal with errors
     if (remainingTime < sf::seconds(0)) remainingTime = sf::seconds(0);
 }
 
@@ -469,29 +504,41 @@ void GameBoard::setMatch(int x, int y, bool val) {
 
 bool GameBoard::formsMatchAt(int r, int c) const {
     int v = cells[r][c];
+    // NOTE: Complete this code it is important deal with errors
     if (v < 0) return false;
 
     int count = 1;
+    // NOTE: Always use one instruction for each line
     int j = c - 1; while (j >= 0 && cells[r][j] == v) { ++count; --j; }
+    // NOTE: Always use one instruction for each line
     j = c + 1; while (j < 8 && cells[r][j] == v) { ++count; ++j; }
+    // NOTE: Always use brackets in for or if statements block
     if (count >= 3) return true;
 
     count = 1;
+    // NOTE: Always use one instruction for each line
     int i = r - 1; while (i >= 0 && cells[i][c] == v) { ++count; --i; }
+    // NOTE: Always use one instruction for each line
     i = r + 1; while (i < 8 && cells[i][c] == v) { ++count; ++i; }
     return count >= 3;
 }
-
+    // NOTE: Why you use  ++var instead var++, chatgpt recommendation?
+    // NOTE: Code too nested
+    // NOTE: No use do while in this course
 void GameBoard::dampenCombos() {
     const int ICE_TYPE = 5;
     for (int pass = 0; pass < 2; ++pass) {
         bool changed = false;
+        // NOTE: Always use brackets in for or if statements block
         for (int r = 0; r < 8; ++r)
-            for (int c = 0; c < 8; ++c) {
+        for (int c = 0; c < 8; ++c) {
+                // NOTE: Always use brackets in for or if statements block
                 if (!spawned[r][c]) continue;
+                // NOTE: Always use brackets in for or if statements block
                 if (!formsMatchAt(r, c)) continue;
                 int tries = 0;
                 int original = cells[r][c];
+                // NOTE: No use do while in this course
                 do {
                     int v = randTypeWeighted(ICE_TYPE);
                     if (v == original) { ++tries; continue; }
@@ -500,6 +547,7 @@ void GameBoard::dampenCombos() {
                 } while (tries < 12 && formsMatchAt(r, c));
                 changed = true;
             }
+            // NOTE: Always use brackets in for or if statements block
         if (!changed) break;
     }
 }
