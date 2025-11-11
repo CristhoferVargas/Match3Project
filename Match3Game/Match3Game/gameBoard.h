@@ -40,10 +40,10 @@ private:
 	sf::Text timeText;
 	int scoreToAchieve;
 	int movesLimit;
-	void setCell(int row, int col, int value) { cells[row][col] = value; }
 public:
 	GameBoard(int r);
 	~GameBoard();
+	void setCell(int row, int col, int value) { cells[row][col] = value; }
 	void drawText(sf::RenderWindow& window, int moves);
 	void printBoard();
 	bool checkMatches();	

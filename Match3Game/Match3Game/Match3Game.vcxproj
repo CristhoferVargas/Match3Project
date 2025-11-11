@@ -129,20 +129,24 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BrushShape.cpp" />
     <ClCompile Include="GameBoard.cpp" />
     <ClCompile Include="GameController.cpp" />
     <ClCompile Include="IceShape.cpp" />
     <ClCompile Include="Match3Game.cpp" />
     <ClCompile Include="Music.cpp" />
+    <ClCompile Include="RainbowShape.cpp" />
     <ClCompile Include="Shapes.cpp" />
     <ClCompile Include="SpecialShapes.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BrushShape.h" />
     <ClInclude Include="GameBoard.h" />
     <ClInclude Include="GameController.h" />
     <ClInclude Include="IceShape.h" />
     <ClInclude Include="Match3Game.h" />
     <ClInclude Include="Music.h" />
+    <ClInclude Include="RainbowShape.h" />
     <ClInclude Include="Shapes.h" />
     <ClInclude Include="SpecialShapes.h" />
   </ItemGroup>
