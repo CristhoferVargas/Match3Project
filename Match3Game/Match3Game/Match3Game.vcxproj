@@ -103,6 +103,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>C:\sfml\SFML-2.6.2\include</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -120,6 +121,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>C:\sfml\SFML-2.6.2\include</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -134,8 +136,10 @@
     <ClCompile Include="GameController.cpp" />
     <ClCompile Include="IceShape.cpp" />
     <ClCompile Include="Match3Game.cpp" />
+    <ClCompile Include="MirrorShape.cpp" />
     <ClCompile Include="Music.cpp" />
     <ClCompile Include="RainbowShape.cpp" />
+    <ClCompile Include="SavesControlers.cpp" />
     <ClCompile Include="Shapes.cpp" />
     <ClCompile Include="SpecialShapes.cpp" />
   </ItemGroup>
@@ -145,8 +149,10 @@
     <ClInclude Include="GameController.h" />
     <ClInclude Include="IceShape.h" />
     <ClInclude Include="Match3Game.h" />
+    <ClInclude Include="MirrorShape.h" />
     <ClInclude Include="Music.h" />
     <ClInclude Include="RainbowShape.h" />
+    <ClInclude Include="SavesControlers.h" />
     <ClInclude Include="Shapes.h" />
     <ClInclude Include="SpecialShapes.h" />
   </ItemGroup>

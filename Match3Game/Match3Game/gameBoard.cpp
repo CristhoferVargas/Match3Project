@@ -1,21 +1,24 @@
 #include "GameBoard.h"
+#include <SFML/Graphics.hpp>
+#include <algorithm>
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
 
 static int randTypeWeighted(int iceType) {
     int r = std::rand() % 26;
-    // NOTE: Always use brackets in for or if statements block
     if (r == 25) return iceType;
     return r / 5;
 }
 
 GameBoard::GameBoard(int r)
+    : scoreToAchieve(0), movesLimit(0), puntuation(0), timerActive(false), timerConfigured(false)
 {
     std::srand(static_cast<unsigned int>(std::time(0)));
-    // NOTE: Always use brackets in for or if statements block
     for (int i = 0; i < 8; ++i)
         for (int j = 0; j < 8; ++j) {
             spawned[i][j] = false;
             int value;
-            // NOTE: No use do while in this course
             do {
                 value = randTypeWeighted(5);
             } while (
@@ -25,10 +28,7 @@ GameBoard::GameBoard(int r)
             cells[i][j] = value;
             matches[i][j] = false;
         }
-    if (!font.loadFromFile("resources/fonts/panicko.ttf"))
-    {
-        std::cerr << "Error loading font\n";
-    }
+    font.loadFromFile("resources/fonts/panicko.ttf");
     for (int i = 0; i < MAX_NUMBER_OF_ITEMS; i++) {
         text[i].setFont(font);
         text[i].setCharacterSize(45);
@@ -41,69 +41,19 @@ GameBoard::GameBoard(int r)
 
 GameBoard::~GameBoard()
 {
-    if (!font.loadFromFile("resources/fonts/panicko.ttf"))
-    {
-        // NOTE: Complete this code it is important deal with errors
-    }
+    font.loadFromFile("resources/fonts/panicko.ttf");
 }
+
 void GameBoard::drawText(sf::RenderWindow& window, int moves)
 {
     int width = window.getSize().x;
     int height = window.getSize().y;
-    //NOTE: This part was repeated 8 times without change
+
     if (scoreToAchieve > 0) {
-        text[0].setString("Score: \n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
+        text[0].setString("Score:\n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
     }
     else {
-        text[0].setString("Puntuation: \n" + std::to_string(puntuation));
-    }
-    text[0].setPosition(sf::Vector2f((width / 8) * 7 - text[0].getGlobalBounds().width / 2,
-        (height / (MAX_NUMBER_OF_ITEMS + 1) * 1) - width / 8));
-    if (scoreToAchieve > 0) {
-        text[0].setString("Score: \n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
-    }
-    else {
-        text[0].setString("Puntuation: \n" + std::to_string(puntuation));
-    }
-    text[0].setPosition(sf::Vector2f((width / 8) * 7 - text[0].getGlobalBounds().width / 2,
-        (height / (MAX_NUMBER_OF_ITEMS + 1) * 1) - width / 8));
-    if (scoreToAchieve > 0) {
-        text[0].setString("Score: \n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
-    }
-    else {
-        text[0].setString("Puntuation: \n" + std::to_string(puntuation));
-    }
-    text[0].setPosition(sf::Vector2f((width / 8) * 7 - text[0].getGlobalBounds().width / 2,
-        (height / (MAX_NUMBER_OF_ITEMS + 1) * 1) - width / 8));
-    if (scoreToAchieve > 0) {
-        text[0].setString("Score: \n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
-    }
-    else {
-        text[0].setString("Puntuation: \n" + std::to_string(puntuation));
-    }
-    text[0].setPosition(sf::Vector2f((width / 8) * 7 - text[0].getGlobalBounds().width / 2,
-        (height / (MAX_NUMBER_OF_ITEMS + 1) * 1) - width / 8));
-    if (scoreToAchieve > 0) {
-        text[0].setString("Score: \n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
-    }
-    else {
-        text[0].setString("Puntuation: \n" + std::to_string(puntuation));
-    }
-    text[0].setPosition(sf::Vector2f((width / 8) * 7 - text[0].getGlobalBounds().width / 2,
-        (height / (MAX_NUMBER_OF_ITEMS + 1) * 1) - width / 8));
-    if (scoreToAchieve > 0) {
-        text[0].setString("Score: \n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
-    }
-    else {
-        text[0].setString("Puntuation: \n" + std::to_string(puntuation));
-    }
-    text[0].setPosition(sf::Vector2f((width / 8) * 7 - text[0].getGlobalBounds().width / 2,
-        (height / (MAX_NUMBER_OF_ITEMS + 1) * 1) - width / 8));
-    if (scoreToAchieve > 0) {
-        text[0].setString("Score: \n" + std::to_string(puntuation) + " / " + std::to_string(scoreToAchieve));
-    }
-    else {
-        text[0].setString("Puntuation: \n" + std::to_string(puntuation));
+        text[0].setString("Puntuation:\n" + std::to_string(puntuation));
     }
     text[0].setPosition(sf::Vector2f((width / 8) * 7 - text[0].getGlobalBounds().width / 2,
         (height / (MAX_NUMBER_OF_ITEMS + 1) * 1) - width / 8));
@@ -115,14 +65,14 @@ void GameBoard::drawText(sf::RenderWindow& window, int moves)
         int totalSeconds = static_cast<int>(remaining.asSeconds());
         int minutes = totalSeconds / 60;
         int seconds = totalSeconds % 60;
-        std::string timeStr = "Time left: \n" + std::to_string(minutes) + ":" + (seconds < 10 ? "0" : "") + std::to_string(seconds);
+        std::string timeStr = "Time left:\n" + std::to_string(minutes) + ":" + (seconds < 10 ? "0" : "") + std::to_string(seconds);
         text[1].setString(timeStr);
     }
     else {
-        text[1].setString("Moves left: \n" + std::to_string(moves));
+        text[1].setString("Moves left:\n" + std::to_string(moves));
     }
 
-    text[2].setString("Pres R to \nre-roll");
+    text[2].setString("Press R to\nre-roll");
     text[2].setPosition(sf::Vector2f((width / 8) * 7 - text[2].getGlobalBounds().width / 2, (height / (MAX_NUMBER_OF_ITEMS + 1) * 3) - width / 8));
 
     for (int i = 0; i < 3; i++) {
@@ -133,14 +83,11 @@ void GameBoard::drawText(sf::RenderWindow& window, int moves)
 void GameBoard::reRoll()
 {
     const int ICE_TYPE = 5;
-    // NOTE: Always use brackets in for or if statements block
     for (int i = 0; i < 8; ++i)
         for (int j = 0; j < 8; ++j) {
             spawned[i][j] = false;
-            // NOTE: Code too nested
             if (cells[i][j] == ICE_TYPE) { matches[i][j] = false; continue; }
             int value;
-            // NOTE: No use do while in this course
             do {
                 value = randTypeWeighted(ICE_TYPE);
             } while (
@@ -152,67 +99,79 @@ void GameBoard::reRoll()
         }
 }
 
-
 void GameBoard::printBoard()
 {
-    for (int i = 0; i < 8; ++i)
-    {
-        for (int j = 0; j < 8; ++j)
-        {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 8; ++j) {
             std::cout << cells[i][j] << " ";
         }
         std::cout << std::endl;
     }
 }
+
+static inline bool eqp(int a, int b) { return a >= 0 && b >= 0 && a == b; }
+
 bool GameBoard::checkMatches()
 {
-    // NOTE: Check the correct boolean variables or function names
-    bool foundMatch = false;
     for (int i = 0; i < 8; ++i)
-    {
-        for (int j = 0; j < 6; ++j)
-        {
-            // NOTE: Code too nested
-            if (cells[i][j] == cells[i][j + 1] && cells[i][j] == cells[i][j + 2])
-            {
+        for (int j = 0; j < 8; ++j)
+            matches[i][j] = false;
+
+    bool foundMatch = false;
+
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 6; ++j) {
+            int v = cells[i][j];
+            if (v < 0) continue;
+            if (eqp(v, cells[i][j + 1]) && eqp(v, cells[i][j + 2])) {
                 foundMatch = true;
                 matches[i][j] = matches[i][j + 1] = matches[i][j + 2] = true;
                 int k = j + 3;
-                while (k < 8 && cells[i][k] == cells[i][j])
-                {
+                while (k < 8 && eqp(v, cells[i][k])) {
                     matches[i][k] = true;
                     k++;
                 }
             }
         }
     }
-    for (int j = 0; j < 8; ++j)
-    {
-        for (int i = 0; i < 6; ++i)
-        {
-            // NOTE: Code too nested
-            if (cells[i][j] == cells[i + 1][j] && cells[i][j] == cells[i + 2][j])
-            {
+
+    for (int j = 0; j < 8; ++j) {
+        for (int i = 0; i < 6; ++i) {
+            int v = cells[i][j];
+            if (v < 0) continue;
+            if (eqp(v, cells[i + 1][j]) && eqp(v, cells[i + 2][j])) {
                 foundMatch = true;
                 matches[i][j] = matches[i + 1][j] = matches[i + 2][j] = true;
                 int k = i + 3;
-                while (k < 8 && cells[k][j] == cells[i][j])
-                {
+                while (k < 8 && eqp(v, cells[k][j])) {
                     matches[k][j] = true;
                     k++;
                 }
             }
         }
     }
+
+    for (int i = 0; i < 7; ++i) {
+        for (int j = 0; j < 7; ++j) {
+            int v = cells[i][j];
+            if (v < 0) continue;
+            if (eqp(v, cells[i][j + 1]) && eqp(v, cells[i + 1][j]) && eqp(v, cells[i + 1][j + 1])) {
+                foundMatch = true;
+                matches[i][j] = true;
+                matches[i][j + 1] = true;
+                matches[i + 1][j] = true;
+                matches[i + 1][j + 1] = true;
+            }
+        }
+    }
+
     return foundMatch;
 }
 
 void GameBoard::clearMatches()
 {
-    // NOTE: Always use brackets in for or if statements block
     for (int i = 0; i < 8; ++i)
         for (int j = 0; j < 8; ++j)
-    // NOTE: Code too nested
             if (matches[i][j]) {
                 cells[i][j] = -1;
                 matches[i][j] = false;
@@ -221,23 +180,18 @@ void GameBoard::clearMatches()
             }
 }
 
-
 void GameBoard::dropCells() {
     const int ICE_TYPE = 5;
     for (int col = 0; col < 8; ++col) {
         struct Item { int type; int rowFrom; };
         std::vector<Item> items;
         for (int r = 7; r >= 0; --r) {
-            // NOTE: Code too nested
             if (cells[r][col] != -1) {
                 items.push_back({ cells[r][col], r });
             }
         }
-
         int writeRow = 7;
-        // NOTE: Code statement no used in this course
         for (const auto& it : items) {
-            // NOTE: Code too nested
             if (it.rowFrom == writeRow) {
             }
             else {
@@ -246,7 +200,6 @@ void GameBoard::dropCells() {
             }
             --writeRow;
         }
-
         int holes = writeRow + 1;
         for (int k = 0; k < holes; ++k) {
             int type = randTypeWeighted(ICE_TYPE);
@@ -259,13 +212,11 @@ void GameBoard::dropCells() {
 
 void GameBoard::setBackground()
 {
-    if (!backgroundTexture.loadFromFile("resources/images/inGameBackground.png"))
-    {
-        // NOTE: Complete this code it is important deal with errors
-    }
+    backgroundTexture.loadFromFile("resources/images/inGameBackground.png");
     backgroundSprite.setTexture(backgroundTexture);
     backgroundSprite.setScale(800.f / backgroundTexture.getSize().x, 600.f / backgroundTexture.getSize().y);
 }
+
 void GameBoard::displayBackground(sf::RenderWindow& window)
 {
     window.draw(backgroundSprite);
@@ -281,7 +232,6 @@ void GameBoard::swapCells(int row1, int col1, int row2, int col2)
 bool GameBoard::hasPossibleMoves() {
     for (int i = 0; i < 8; ++i) {
         for (int j = 0; j < 8; ++j) {
-            // NOTE: Code too nested
             if (j < 7) {
                 swapCells(i, j, i, j + 1);
                 if (checkMatches()) {
@@ -333,8 +283,6 @@ void GameBoard::updateFalling(float deltaTime) {
     );
 }
 
-
-
 void GameBoard::startFalling(int col, int rowFrom, int rowTo, int type) {
     FallingPiece fp;
     fp.type = type;
@@ -348,13 +296,11 @@ void GameBoard::startFalling(int col, int rowFrom, int rowTo, int type) {
 
 void GameBoard::updateFallingCells(int row, int col) {
     if (cells[row][col] == EMPTY) return;
-
     int destRow = row;
     for (int i = row + 1; i < 8; ++i) {
         if (cells[i][col] == EMPTY) destRow = i;
         else break;
     }
-
     if (destRow > row) {
         startFalling(col, row, destRow, cells[row][col]);
         cells[row][col] = EMPTY;
@@ -362,19 +308,14 @@ void GameBoard::updateFallingCells(int row, int col) {
 }
 
 bool GameBoard::isPieceFalling(int x, int y) const {
-    // NOTE: Code statement no used in this course
     for (const auto& fp : fallingPieces) {
-        // NOTE: Complete this code it is important deal with errors
         if (fp.active && fp.col == x && fp.rowTo == y) return true;
     }
     return false;
 }
 
 bool GameBoard::isAnyPieceFalling() const {
-    // NOTE: Always use brackets in for or if statements block
-    // NOTE: Code statement no used in this course
     for (const auto& fp : fallingPieces)
-    // NOTE: Always use brackets in for or if statements block
         if (fp.active) return true;
     return false;
 }
@@ -388,7 +329,6 @@ void GameBoard::startTimer(int seconds) {
 }
 
 void GameBoard::resetTimer() {
-    // NOTE: Complete this code it is important deal with errors
     if (!timerConfigured) return;
     remainingTime = timeLimit;
     timer.restart();
@@ -396,20 +336,16 @@ void GameBoard::resetTimer() {
 }
 
 void GameBoard::stopTimer() {
-    // NOTE: Complete this code it is important deal with errors
     if (!timerConfigured) return;
     if (timerActive) {
         sf::Time elapsed = timer.getElapsedTime();
-        // NOTE: Always use brackets in for or if statements block
         if (elapsed >= remainingTime) remainingTime = sf::seconds(0);
-        // NOTE: Always use brackets in for or if statements block
         else remainingTime -= elapsed;
         timerActive = false;
     }
 }
 
 void GameBoard::setTimerEnabled(bool enabled) {
-    // NOTE: Always use brackets in for or if statements block
     if (!timerConfigured) return;
     if (enabled) {
         if (!timerActive && remainingTime > sf::seconds(0)) {
@@ -420,9 +356,7 @@ void GameBoard::setTimerEnabled(bool enabled) {
     else {
         if (timerActive) {
             sf::Time elapsed = timer.getElapsedTime();
-            // NOTE: Always use brackets in for or if statements block
             if (elapsed >= remainingTime) remainingTime = sf::seconds(0);
-            // NOTE: Always use brackets in for or if statements block
             else remainingTime -= elapsed;
             timerActive = false;
         }
@@ -434,38 +368,32 @@ bool GameBoard::isTimerActive() const {
 }
 
 bool GameBoard::isTimeUp() const {
-    // NOTE: Always use brackets in for or if statements block
     if (!timerConfigured) return false;
     if (timerActive) {
         return timer.getElapsedTime() >= remainingTime;
     }
-    else {// NOTE: innecesary else
+    else {
         return remainingTime <= sf::seconds(0);
     }
 }
 
 sf::Time GameBoard::getElapsedTime() {
-    // NOTE: Complete this code it is important deal with errors
     if (!timerConfigured) return sf::seconds(0);
     if (!timerActive) {
         return remainingTime < sf::seconds(0) ? sf::seconds(0) : remainingTime;
     }
     sf::Time elapsed = timer.getElapsedTime();
-    // NOTE: Complete this code it is important deal with errors
     if (elapsed >= remainingTime) return sf::seconds(0);
     return remainingTime - elapsed;
 }
 
 void GameBoard::drawTime(sf::RenderWindow& window) {
     sf::Time remaining = getElapsedTime();
-    // NOTE: Complete this code it is important deal with errors
     if (remaining <= sf::seconds(0)) return;
-
     int totalSeconds = static_cast<int>(remaining.asSeconds());
     int minutes = totalSeconds / 60;
     int seconds = totalSeconds % 60;
     std::string timeStr = "Time: " + std::to_string(minutes) + ":" + (seconds < 10 ? "0" : "") + std::to_string(seconds);
-
     int width = window.getSize().x;
     int height = window.getSize().y;
     timeText.setString(timeStr);
@@ -475,10 +403,8 @@ void GameBoard::drawTime(sf::RenderWindow& window) {
 }
 
 void GameBoard::addTime(float seconds) {
-    // NOTE: Complete this code it is important deal with errors
     if (!timerConfigured) return;
     remainingTime += sf::seconds(seconds);
-    // NOTE: Complete this code it is important deal with errors
     if (remainingTime < sf::seconds(0)) remainingTime = sf::seconds(0);
 }
 
@@ -490,55 +416,42 @@ void GameBoard::setMovesLimit(int moves) {
     movesLimit = moves;
 }
 
-int GameBoard::getCells(int x, int y) {
-    return cells[x][y];
-}
-
-bool GameBoard::getMatches(int x, int y) {
-    return matches[x][y];
-}
-
-void GameBoard::setMatch(int x, int y, bool val) {
-    matches[x][y] = val;
-}
-
 bool GameBoard::formsMatchAt(int r, int c) const {
     int v = cells[r][c];
-    // NOTE: Complete this code it is important deal with errors
     if (v < 0) return false;
-
     int count = 1;
-    // NOTE: Always use one instruction for each line
     int j = c - 1; while (j >= 0 && cells[r][j] == v) { ++count; --j; }
-    // NOTE: Always use one instruction for each line
     j = c + 1; while (j < 8 && cells[r][j] == v) { ++count; ++j; }
-    // NOTE: Always use brackets in for or if statements block
     if (count >= 3) return true;
-
     count = 1;
-    // NOTE: Always use one instruction for each line
     int i = r - 1; while (i >= 0 && cells[i][c] == v) { ++count; --i; }
-    // NOTE: Always use one instruction for each line
     i = r + 1; while (i < 8 && cells[i][c] == v) { ++count; ++i; }
-    return count >= 3;
+    if (count >= 3) return true;
+    if (r < 7 && c < 7) {
+        if (cells[r][c] == v && cells[r][c + 1] == v && cells[r + 1][c] == v && cells[r + 1][c + 1] == v) return true;
+    }
+    if (r > 0 && c > 0) {
+        if (cells[r][c] == v && cells[r][c - 1] == v && cells[r - 1][c] == v && cells[r - 1][c - 1] == v) return true;
+    }
+    if (r > 0 && c < 7) {
+        if (cells[r][c] == v && cells[r][c + 1] == v && cells[r - 1][c] == v && cells[r - 1][c + 1] == v) return true;
+    }
+    if (r < 7 && c > 0) {
+        if (cells[r][c] == v && cells[r][c - 1] == v && cells[r + 1][c] == v && cells[r + 1][c - 1] == v) return true;
+    }
+    return false;
 }
-    // NOTE: Why you use  ++var instead var++, chatgpt recommendation?
-    // NOTE: Code too nested
-    // NOTE: No use do while in this course
+
 void GameBoard::dampenCombos() {
     const int ICE_TYPE = 5;
     for (int pass = 0; pass < 2; ++pass) {
         bool changed = false;
-        // NOTE: Always use brackets in for or if statements block
         for (int r = 0; r < 8; ++r)
-        for (int c = 0; c < 8; ++c) {
-                // NOTE: Always use brackets in for or if statements block
+            for (int c = 0; c < 8; ++c) {
                 if (!spawned[r][c]) continue;
-                // NOTE: Always use brackets in for or if statements block
                 if (!formsMatchAt(r, c)) continue;
                 int tries = 0;
                 int original = cells[r][c];
-                // NOTE: No use do while in this course
                 do {
                     int v = randTypeWeighted(ICE_TYPE);
                     if (v == original) { ++tries; continue; }
@@ -547,7 +460,6 @@ void GameBoard::dampenCombos() {
                 } while (tries < 12 && formsMatchAt(r, c));
                 changed = true;
             }
-            // NOTE: Always use brackets in for or if statements block
         if (!changed) break;
     }
 }

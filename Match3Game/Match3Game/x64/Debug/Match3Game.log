@@ -1,14 +1,50 @@
-﻿  Match3Game.cpp
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,57): warning C4244: 'argument': conversion from 'T' to 'float', possible loss of data
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,57): warning C4244:         with
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,57): warning C4244:         [
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,57): warning C4244:             T=unsigned int
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,57): warning C4244:         ]
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,37): warning C4244: 'argument': conversion from 'T' to 'float', possible loss of data
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,37): warning C4244:         with
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,37): warning C4244:         [
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,37): warning C4244:             T=unsigned int
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(64,37): warning C4244:         ]
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(599,71): warning C4805: '==': unsafe mix of type 'sf::Keyboard::Key' and type 'bool' in operation
-C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\Match3Game\Match3Game.cpp(600,73): warning C4805: '==': unsafe mix of type 'sf::Keyboard::Key' and type 'bool' in operation
-  Match3Game.vcxproj -> C:\Users\rapto\Desktop\C++ Projects\Match3Project\Match3Game\x64\Debug\Match3Game.exe
+﻿  BrushShape.cpp
+  GameBoard.cpp
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(59,50): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(59,50): warning C4244:         with
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(59,50): warning C4244:         [
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(59,50): warning C4244:             T=float
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(59,50): warning C4244:         ]
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(61,134): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(61,134): warning C4244:         with
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(61,134): warning C4244:         [
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(61,134): warning C4244:             T=float
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(61,134): warning C4244:         ]
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(76,134): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(76,134): warning C4244:         with
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(76,134): warning C4244:         [
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(76,134): warning C4244:             T=float
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(76,134): warning C4244:         ]
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(401,50): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(401,50): warning C4244:         with
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(401,50): warning C4244:         [
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(401,50): warning C4244:             T=float
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\GameBoard.cpp(401,50): warning C4244:         ]
+  GameController.cpp
+  IceShape.cpp
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\IceShape.cpp(30,29): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\IceShape.cpp(30,26): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+  Match3Game.cpp
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,64): warning C4244: 'argument': conversion from 'T' to 'float', possible loss of data
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,64): warning C4244:         with
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,64): warning C4244:         [
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,64): warning C4244:             T=unsigned int
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,64): warning C4244:         ]
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,44): warning C4244: 'argument': conversion from 'T' to 'float', possible loss of data
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,44): warning C4244:         with
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,44): warning C4244:         [
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,44): warning C4244:             T=unsigned int
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(23,44): warning C4244:         ]
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(326,25): warning C4566: character represented by universal-character-name '\u2190' cannot be represented in the current code page (1252)
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Match3Game.cpp(326,25): warning C4566: character represented by universal-character-name '\u2192' cannot be represented in the current code page (1252)
+  MirrorShape.cpp
+  Music.cpp
+  RainbowShape.cpp
+  SavesControlers.cpp
+  Shapes.cpp
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Shapes.cpp(48,57): warning C4244: 'argument': conversion from 'int' to 'float', possible loss of data
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Shapes.cpp(53,1): error C2059: syntax error: '<<'
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Shapes.cpp(55,1): error C2059: syntax error: '=='
+C:\Users\rapto\source\repos\Match3Project\Match3Game\Match3Game\Shapes.cpp(58,1): error C2059: syntax error: '>>'
+  SpecialShapes.cpp
+  Generating Code...

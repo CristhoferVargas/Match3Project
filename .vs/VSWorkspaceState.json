@@ -1,9 +1,7 @@
 {
   "ExpandedNodes": [
-    "",
-    "\\Match3Game",
-    "\\Match3Game\\Match3Game"
+    ""
   ],
-  "SelectedNode": "\\Match3Game\\Match3Game\\gameController.cpp",
+  "SelectedNode": "\\Match3Game.sln",
   "PreviewInSolutionExplorer": false
 }

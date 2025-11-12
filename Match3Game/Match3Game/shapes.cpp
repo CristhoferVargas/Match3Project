@@ -51,5 +51,7 @@ void Shapes::drawShape(sf::RenderWindow& window, int shapeType, int x, int y, sf
         shapeSprites[shapeType].setColor(color);
         window.draw(shapeSprites[shapeType]);
         shapeSprites[shapeType].setColor(sf::Color::White);
+        color.a = 255;
+        shapeSprites[shapeType].setColor(color);
     }
 }
